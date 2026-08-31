@@ -1,0 +1,32 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Product {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+  price       Decimal
+  category    String
+  image       String
+  popular     Boolean @default(false)
+  
+  // --- NEW FIELD FOR STOCK MANAGEMENT ---
+  inStock     Boolean @default(true) 
+}
+
+// --- ORDER MODEL ---
+model Order {
+  id          Int      @id @default(autoincrement())
+  customer    String   // Name of customer
+  total       Decimal  // Total price (or deposit)
+  status      String   @default("Preparing") // Preparing, Ready, Completed
+  pickupTime  String   // "2025-12-30 at 14:00"
+  items       String   // We will save the cart items as a text string (JSON)
+  createdAt   DateTime @default(now())
+}
