@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { Prisma } from '@prisma/client';
+import {
+  isPrismaNotFoundError,
+  parseNonNegativeNumber,
+  parsePositiveIntId,
+} from '@/lib/validation';
 
 export async function PATCH(
   request: Request,
@@ -8,9 +13,9 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params;
-    const productId = parseInt(id);
+    const productId = parsePositiveIntId(id);
 
-    if (isNaN(productId)) {
+    if (productId === null) {
       return NextResponse.json({ error: "Invalid ID format" }, { status: 400 });
     }
 
@@ -21,22 +26,42 @@ export async function PATCH(
       dataToUpdate.inStock = body.inStock;
     }
     if (typeof body.name === 'string') {
-      dataToUpdate.name = body.name;
+      const trimmed = body.name.trim();
+      if (!trimmed) {
+        return NextResponse.json({ error: "Product name cannot be empty" }, { status: 400 });
+      }
+      dataToUpdate.name = trimmed;
     }
     if (typeof body.price !== 'undefined') {
-      dataToUpdate.price = parseFloat(body.price);
+      const parsedPrice = parseNonNegativeNumber(body.price);
+      if (parsedPrice === null) {
+        return NextResponse.json({ error: "Invalid price" }, { status: 400 });
+      }
+      dataToUpdate.price = parsedPrice;
     }
     if (typeof body.category === 'string') {
-      dataToUpdate.category = body.category;
+      const trimmed = body.category.trim();
+      if (!trimmed) {
+        return NextResponse.json({ error: "Category cannot be empty" }, { status: 400 });
+      }
+      dataToUpdate.category = trimmed;
     }
     if (typeof body.description === 'string') {
-      dataToUpdate.description = body.description;
+      dataToUpdate.description = body.description.trim();
     }
     if (typeof body.image === 'string') {
-      dataToUpdate.image = body.image;
+      const trimmed = body.image.trim();
+      if (!trimmed) {
+        return NextResponse.json({ error: "Image cannot be empty" }, { status: 400 });
+      }
+      dataToUpdate.image = trimmed;
     }
     if (typeof body.popular === 'boolean') {
       dataToUpdate.popular = body.popular;
+    }
+
+    if (Object.keys(dataToUpdate).length === 0) {
+      return NextResponse.json({ error: "No valid fields to update" }, { status: 400 });
     }
 
     const updatedProduct = await prisma.product.update({
@@ -47,7 +72,7 @@ export async function PATCH(
     return NextResponse.json(updatedProduct, { status: 200 });
   } catch (error: unknown) {
     console.error("Prisma PATCH Error:", error);
-    if (error && typeof error === 'object' && 'code' in error && (error as { code: string }).code === 'P2025') {
+    if (isPrismaNotFoundError(error)) {
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
     return NextResponse.json({ error: "Failed to update product" }, { status: 500 });
@@ -60,9 +85,9 @@ export async function DELETE(
 ) {
   try {
     const resolvedParams = await params;
-    const productId = parseInt(resolvedParams.id);
-    
-    if (isNaN(productId)) {
+    const productId = parsePositiveIntId(resolvedParams.id);
+
+    if (productId === null) {
       return NextResponse.json({ error: "Invalid ID format" }, { status: 400 });
     }
 
@@ -74,8 +99,8 @@ export async function DELETE(
     
   } catch (error: unknown) {
     console.error("Prisma DELETE Error:", error);
-    
-    if (error && typeof error === 'object' && 'code' in error && (error as { code: string }).code === 'P2025') {
+
+    if (isPrismaNotFoundError(error)) {
       return NextResponse.json({ message: "Item already deleted" }, { status: 200 });
     }
 

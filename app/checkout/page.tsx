@@ -9,13 +9,13 @@ import {
   Clock,
   ShieldCheck,
   ShoppingBag,
-  CreditCard,
-  Smartphone,
   Store,
   FileText,
   AlertCircle,
+  Wallet,
 } from "lucide-react";
 import Image from "next/image";
+import OrderQrCode from "@/app/components/OrderQrCode";
 
 export default function CheckoutPage() {
   const { items, clearCart } = useCart();
@@ -30,19 +30,16 @@ export default function CheckoutPage() {
   const [pickupDate, setPickupDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
   const [specialNotes, setSpecialNotes] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"card" | "apple_pay" | "counter">("card");
+  const [paymentMethod, setPaymentMethod] = useState<"counter" | "pickup">("counter");
 
-  // Mock Card Inputs
-  const [cardNumber, setCardNumber] = useState("4242 •••• •••• 4242");
-  const [cardExp, setCardExp] = useState("12/28");
-  const [cardCvc, setCardCvc] = useState("888");
-
-  // Error State for Pickup
+  // Error State for Pickup & Submission
   const [timeError, setTimeError] = useState("");
+  const [checkoutError, setCheckoutError] = useState("");
 
   // Store the final details here so they don't disappear when cart clears
   const [successData, setSuccessData] = useState<{
     orderId: number | string;
+    pickupToken?: string;
     customer: string;
     date: string;
     time: string;
@@ -80,9 +77,10 @@ export default function CheckoutPage() {
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
+    setCheckoutError("");
 
     if (timeError) {
-      alert("Please select a pickup time within our operating hours (8:00 AM – 6:30 PM).");
+      setCheckoutError("Please select a pickup time within our operating hours (8:00 AM – 6:30 PM).");
       return;
     }
 
@@ -91,18 +89,16 @@ export default function CheckoutPage() {
     const customerFullName = `${firstName} ${lastName}`.trim() || "Guest Customer";
     const formattedPickup = `${pickupDate} at ${pickupTime}`;
 
-    // Package order data including items, notes, and payment method info
+    // Send line item IDs + quantities; server computes authoritative prices & checks stock
     const orderData = {
       customerName: customerFullName,
-      total: payNowTotal,
+      customerEmail: email.trim(),
       pickupTime: formattedPickup,
       items: {
-        lineItems: items,
+        lineItems: items.map((item) => ({ id: item.id, quantity: item.quantity })),
         customerPhone: phone,
         specialNotes: specialNotes.trim(),
         paymentMethod: paymentMethod,
-        depositAmount: payNowTotal,
-        balanceDue: payLaterTotal,
       },
     };
 
@@ -115,8 +111,9 @@ export default function CheckoutPage() {
 
       if (response.ok) {
         const savedOrder = await response.json();
+        const serverDeposit = Number(savedOrder.total);
 
-        // Save to local storage for "My Orders" history
+        // Save to local storage for "My Orders" history (including pickupToken for status sync)
         try {
           const existingOrders = JSON.parse(localStorage.getItem("my_bakery_orders") || "[]");
           localStorage.setItem("my_bakery_orders", JSON.stringify([savedOrder, ...existingOrders]));
@@ -127,22 +124,24 @@ export default function CheckoutPage() {
         // Save confirmation data
         setSuccessData({
           orderId: savedOrder.id,
+          pickupToken: savedOrder.pickupToken,
           customer: customerFullName,
           date: pickupDate,
           time: pickupTime,
-          deposit: payNowTotal,
-          balance: payLaterTotal,
+          deposit: serverDeposit,
+          balance: Math.max(0, subtotal - serverDeposit),
           notes: specialNotes.trim(),
         });
 
         clearCart();
         setIsSuccess(true);
       } else {
-        alert("Failed to place order. Please try again.");
+        const errData = await response.json().catch(() => ({}));
+        setCheckoutError(errData.error || "Failed to place order. Please try again.");
       }
     } catch (error) {
       console.error(error);
-      alert("Failed to place order. Please try again.");
+      setCheckoutError("Network error while placing order. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -160,9 +159,25 @@ export default function CheckoutPage() {
           <h1 className="text-3xl font-heading font-black text-gray-900 mt-1 mb-2">
             Order #{successData.orderId} Placed!
           </h1>
-          <p className="text-gray-500 mb-6 text-sm">
+          <p className="text-gray-500 mb-5 text-sm">
             Thank you, <span className="font-bold text-gray-800">{successData.customer}</span>! We are preparing your fresh pastries.
           </p>
+
+          <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 inline-block mb-5">
+            <OrderQrCode
+              size={132}
+              value={JSON.stringify({
+                orderId: successData.orderId,
+                token: successData.pickupToken || null,
+                pickupTime: `${successData.date} at ${successData.time}`,
+              })}
+              alt={`Pickup QR code for Order #${successData.orderId}`}
+            />
+            <p className="text-[10px] font-mono font-bold text-gray-400 mt-2 tracking-widest uppercase">
+              PASS: SP-{successData.orderId}-
+              {(successData.pickupToken || "PASS").slice(0, 8).toUpperCase()}
+            </p>
+          </div>
 
           <div className="bg-gray-50 p-5 rounded-2xl text-left space-y-3 mb-6 border border-gray-100 text-sm">
             <div className="flex justify-between items-center text-gray-600">
@@ -372,101 +387,68 @@ export default function CheckoutPage() {
 
             {/* 4. Payment Method Selection */}
             <div className="space-y-4 pt-4 border-t border-gray-100">
-              <h3 className="font-heading font-bold text-lg text-gray-900 flex items-center gap-2">
-                <ShieldCheck size={18} className="text-primary" /> 4. Deposit Payment Method (50%)
-              </h3>
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <h3 className="font-heading font-bold text-lg text-gray-900 flex items-center gap-2">
+                  <ShieldCheck size={18} className="text-primary" /> 4. Deposit & Payment Option
+                </h3>
+                <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">
+                  Online card checkout coming soon
+                </span>
+              </div>
 
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod("card")}
-                  className={`p-3 rounded-2xl border flex flex-col items-center gap-1 text-xs font-bold transition cursor-pointer ${
-                    paymentMethod === "card"
-                      ? "border-pink-500 bg-pink-50 text-pink-700 shadow-sm"
-                      : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
-                  }`}
-                >
-                  <CreditCard size={18} /> Credit Card
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod("apple_pay")}
-                  className={`p-3 rounded-2xl border flex flex-col items-center gap-1 text-xs font-bold transition cursor-pointer ${
-                    paymentMethod === "apple_pay"
-                      ? "border-pink-500 bg-pink-50 text-pink-700 shadow-sm"
-                      : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
-                  }`}
-                >
-                  <Smartphone size={18} /> Apple / Google Pay
-                </button>
-
+              <div className="grid sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("counter")}
-                  className={`p-3 rounded-2xl border flex flex-col items-center gap-1 text-xs font-bold transition cursor-pointer ${
+                  className={`p-3.5 rounded-2xl border flex items-center gap-3 text-left text-xs font-bold transition cursor-pointer ${
                     paymentMethod === "counter"
                       ? "border-pink-500 bg-pink-50 text-pink-700 shadow-sm"
                       : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
                   }`}
                 >
-                  <Store size={18} /> Pay at Counter
+                  <Store size={18} className="shrink-0" />
+                  <div>
+                    <div>Pay 50% Deposit at Counter</div>
+                    <div className="text-[10px] font-normal opacity-80">Confirm in-store before baking</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod("pickup")}
+                  className={`p-3.5 rounded-2xl border flex items-center gap-3 text-left text-xs font-bold transition cursor-pointer ${
+                    paymentMethod === "pickup"
+                      ? "border-pink-500 bg-pink-50 text-pink-700 shadow-sm"
+                      : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
+                  }`}
+                >
+                  <Wallet size={18} className="shrink-0" />
+                  <div>
+                    <div>Reserve & Pay on Pickup</div>
+                    <div className="text-[10px] font-normal opacity-80">Card or cash at pickup window</div>
+                  </div>
                 </button>
               </div>
-
-              {/* Mock Card Preview Fields */}
-              {paymentMethod === "card" && (
-                <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 animate-in fade-in duration-300">
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase text-gray-400 mb-1">
-                      Card Number
-                    </label>
-                    <input
-                      type="text"
-                      value={cardNumber}
-                      onChange={(e) => setCardNumber(e.target.value)}
-                      className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-sm font-mono"
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase text-gray-400 mb-1">
-                        Expiry Date
-                      </label>
-                      <input
-                        type="text"
-                        value={cardExp}
-                        onChange={(e) => setCardExp(e.target.value)}
-                        className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-sm font-mono"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase text-gray-400 mb-1">
-                        CVC Code
-                      </label>
-                      <input
-                        type="text"
-                        value={cardCvc}
-                        onChange={(e) => setCardCvc(e.target.value)}
-                        className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-sm font-mono"
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
+
+            {checkoutError && (
+              <div className="p-3.5 rounded-2xl bg-red-50 border border-red-100 text-red-700 text-xs font-medium flex items-start gap-2">
+                <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                <span>{checkoutError}</span>
+              </div>
+            )}
 
             <div className="pt-2">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-primary text-white py-4 rounded-full font-bold text-lg hover:bg-pink-600 transition-all shadow-xl shadow-pink-200 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-primary text-white py-4 rounded-full font-bold text-lg hover:bg-pink-600 transition-all shadow-xl shadow-pink-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <ShieldCheck size={20} />
-                {isSubmitting ? "Authorizing Pre-order..." : `Pay 50% Deposit: $${payNowTotal.toFixed(2)}`}
+                {isSubmitting ? "Confirming Pre-order..." : `Confirm Pre-order (50% Deposit: $${payNowTotal.toFixed(2)})`}
               </button>
               <p className="text-center text-xs text-gray-400 mt-3 flex items-center justify-center gap-1">
-                <span>🔒 256-bit Encrypted Checkout • Remaining ${payLaterTotal.toFixed(2)} due on pickup</span>
+                <span>🔒 Server-verified pricing & stock • Remaining ${payLaterTotal.toFixed(2)} due on pickup</span>
               </p>
             </div>
           </form>

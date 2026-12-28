@@ -16,6 +16,7 @@ import {
   FileText,
 } from "lucide-react";
 import Image from "next/image";
+import OrderQrCode from "@/app/components/OrderQrCode";
 
 type OrderItem = {
   id: number;
@@ -36,6 +37,7 @@ type OrderDataStructure = {
 
 type Order = {
   id: string | number;
+  pickupToken?: string;
   date?: string;
   total: number | string;
   status: string;
@@ -77,9 +79,12 @@ export default function MyOrdersPage() {
 
     const updatedOrders = await Promise.all(
       localOrders.map(async (order) => {
-        if (typeof order.id === "number") {
+        if (typeof order.id === "number" && order.pickupToken) {
           try {
-            const res = await fetch(`/api/orders/${order.id}?t=${Date.now()}`, { cache: "no-store" });
+            const res = await fetch(
+              `/api/orders/${order.id}?token=${encodeURIComponent(order.pickupToken)}&t=${Date.now()}`,
+              { cache: "no-store" }
+            );
             if (res.ok) {
               const serverOrder = await res.json();
               return { ...order, status: serverOrder.status };
@@ -413,53 +418,22 @@ export default function MyOrdersPage() {
               Present this pass at the SweetSpot pickup window
             </p>
 
-            {/* Generated Visual QR Code Card */}
+            {/* Scannable QR Code Card */}
             <div className="bg-gray-50 p-6 rounded-3xl border border-gray-200 inline-block mb-6 shadow-inner">
               <div className="w-44 h-44 bg-white p-2 rounded-2xl mx-auto flex items-center justify-center border border-gray-200 shadow-sm relative">
-                {/* Clean SVG QR Pattern Representation */}
-                <svg viewBox="0 0 100 100" className="w-full h-full text-gray-900" fill="currentColor">
-                  {/* Position squares */}
-                  <rect x="5" y="5" width="26" height="26" rx="4" />
-                  <rect x="9" y="9" width="18" height="18" fill="white" />
-                  <rect x="13" y="13" width="10" height="10" />
-
-                  <rect x="69" y="5" width="26" height="26" rx="4" />
-                  <rect x="73" y="9" width="18" height="18" fill="white" />
-                  <rect x="77" y="13" width="10" height="10" />
-
-                  <rect x="5" y="69" width="26" height="26" rx="4" />
-                  <rect x="9" y="73" width="18" height="18" fill="white" />
-                  <rect x="13" y="77" width="10" height="10" />
-
-                  {/* Data grids & bakery center logo */}
-                  <rect x="36" y="8" width="6" height="6" />
-                  <rect x="46" y="14" width="6" height="6" />
-                  <rect x="56" y="8" width="6" height="6" />
-                  <rect x="36" y="24" width="6" height="6" />
-                  <rect x="48" y="24" width="8" height="8" />
-
-                  <rect x="8" y="38" width="8" height="8" />
-                  <rect x="22" y="44" width="6" height="6" />
-                  <rect x="36" y="38" width="6" height="6" />
-                  <rect x="46" y="46" width="8" height="8" />
-                  <rect x="60" y="38" width="6" height="6" />
-                  <rect x="72" y="44" width="8" height="8" />
-                  <rect x="86" y="38" width="6" height="6" />
-
-                  <rect x="38" y="60" width="8" height="8" />
-                  <rect x="52" y="60" width="6" height="6" />
-                  <rect x="64" y="68" width="6" height="6" />
-                  <rect x="76" y="60" width="8" height="8" />
-                  <rect x="86" y="74" width="6" height="6" />
-
-                  <rect x="38" y="74" width="6" height="6" />
-                  <rect x="48" y="84" width="8" height="8" />
-                  <rect x="60" y="78" width="6" height="6" />
-                  <rect x="74" y="84" width="8" height="8" />
-                </svg>
+                <OrderQrCode
+                  size={160}
+                  value={JSON.stringify({
+                    orderId: selectedOrderPass.id,
+                    token: selectedOrderPass.pickupToken || null,
+                    pickupTime: selectedOrderPass.pickupTime,
+                  })}
+                  alt={`Pickup QR code for Order #${selectedOrderPass.id}`}
+                />
               </div>
               <p className="text-[10px] font-mono font-bold text-gray-400 mt-2 tracking-widest uppercase">
-                ID: SP-{selectedOrderPass.id}-PASS
+                ID: SP-{selectedOrderPass.id}-
+                {(selectedOrderPass.pickupToken || "PASS").slice(0, 8).toUpperCase()}
               </p>
             </div>
 

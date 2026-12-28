@@ -1,6 +1,6 @@
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 generator client {
@@ -22,11 +22,13 @@ model Product {
 
 // --- ORDER MODEL ---
 model Order {
-  id          Int      @id @default(autoincrement())
-  customer    String   // Name of customer
-  total       Decimal  // Total price (or deposit)
-  status      String   @default("Preparing") // Preparing, Ready, Completed
-  pickupTime  String   // "2025-12-30 at 14:00"
-  items       String   // We will save the cart items as a text string (JSON)
-  createdAt   DateTime @default(now())
+  id            Int      @id @default(autoincrement())
+  pickupToken   String?  @unique
+  customer      String   // Name of customer
+  customerEmail String?
+  total         Decimal  // 50% deposit amount computed server-side
+  status        String   @default("Preparing") // Preparing, Ready, Completed
+  pickupTime    String   // "2025-12-30 at 14:00"
+  items         String   // Order payload JSON (verified lineItems, notes, paymentMethod, etc.)
+  createdAt     DateTime @default(now())
 }

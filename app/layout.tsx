@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import { DM_Sans, Fredoka } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "./context/CartContext";
@@ -8,6 +7,28 @@ import CartSidebar from "./components/CartSidebar";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka" });
+
+export const metadata: Metadata = {
+  title: "SweetSpot | Artisan Bakery & Daily Pastry Bar",
+  description:
+    "Fresh, handmade artisan pastries baked daily with organic ingredients. Pre-order online with a 50% deposit for fast store pickup!",
+  keywords: [
+    "bakery",
+    "artisan pastries",
+    "fresh donuts",
+    "croissants",
+    "custom cakes",
+    "store pickup",
+  ],
+  openGraph: {
+    title: "SweetSpot | Artisan Bakery & Daily Pastry Bar",
+    description:
+      "Handcrafted pastries baked daily with organic ingredients. Pre-order online for fast store pickup.",
+    siteName: "SweetSpot Bakery",
+    locale: "en_US",
+    type: "website",
+  },
+};
 
 export default function RootLayout({
   children,

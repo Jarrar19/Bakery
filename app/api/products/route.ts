@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { parseNonNegativeNumber } from "@/lib/validation";
 
 // 🛑 CACHE KILLER: This forces fresh data on every request
 export const dynamic = "force-dynamic";
@@ -26,17 +27,30 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const category = typeof body.category === "string" ? body.category.trim() : "";
+    const image = typeof body.image === "string" ? body.image.trim() : "";
+    const price = parseNonNegativeNumber(body.price);
+
+    if (!name || !category || !image || price === null) {
+      return NextResponse.json(
+        { error: "Valid name, price, category, and image are required" },
+        { status: 400 }
+      );
+    }
+
     const newProduct = await prisma.product.create({
       data: {
-        name: body.name,
-        price: body.price,
-        category: body.category,
-        image: body.image,
-        description: body.description || "",
+        name,
+        price,
+        category,
+        image,
+        description: typeof body.description === "string" ? body.description.trim() : "",
         inStock: body.inStock !== false,
+        popular: Boolean(body.popular),
       },
     });
-    return NextResponse.json(newProduct);
+    return NextResponse.json(newProduct, { status: 201 });
   } catch (error) {
     console.error("POST product error:", error);
     return NextResponse.json({ error: "Failed to create product" }, { status: 500 });
