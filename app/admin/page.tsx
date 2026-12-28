@@ -21,6 +21,10 @@ import {
   Phone,
   CheckCircle2,
   LogOut,
+  Crown,
+  Package,
+  Cookie,
+  AlertCircle,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -100,10 +104,42 @@ export default function AdminPage() {
     popular: false,
   });
 
+  // Toast & Confirm Dialog State
+  const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+
+  const showToast = (type: "success" | "error", message: string) => {
+    setToast({ type, message });
+  };
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
   useEffect(() => {
     fetchOrders();
     fetchProducts();
   }, []);
+
+  useEffect(() => {
+    if (!editingProduct && !isAddingProduct && !confirmState) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setEditingProduct(null);
+        setIsAddingProduct(false);
+        setConfirmState(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [editingProduct, isAddingProduct, confirmState]);
 
   const fetchOrders = async () => {
     try {
@@ -246,38 +282,57 @@ export default function AdminPage() {
   };
 
   // 2. Delete Order
-  const deleteOrder = async (orderId: number) => {
-    if (!confirm(`Are you sure you want to delete Order #${orderId}?`)) return;
-    setActionLoadingId(orderId);
-    try {
-      const res = await fetch(`/api/orders/${orderId}`, { method: "DELETE" });
-      if (res.ok) {
-        setOrders((prev) => prev.filter((o) => o.id !== orderId));
-      } else {
-        alert("Failed to delete order");
-      }
-    } catch (e) {
-      console.error("Delete order error:", e);
-    } finally {
-      setActionLoadingId(null);
-    }
+  const deleteOrder = (orderId: number) => {
+    setConfirmState({
+      title: `Delete Order #${orderId}?`,
+      message: "This will permanently remove the order from the kitchen queue.",
+      confirmLabel: "Delete Order",
+      onConfirm: async () => {
+        setConfirmState(null);
+        setActionLoadingId(orderId);
+        try {
+          const res = await fetch(`/api/orders/${orderId}`, { method: "DELETE" });
+          if (res.ok) {
+            setOrders((prev) => prev.filter((o) => o.id !== orderId));
+            showToast("success", `Order #${orderId} deleted.`);
+          } else {
+            showToast("error", "Failed to delete order. Please try again.");
+          }
+        } catch (e) {
+          console.error("Delete order error:", e);
+          showToast("error", "Network error while deleting order.");
+        } finally {
+          setActionLoadingId(null);
+        }
+      },
+    });
   };
 
   // 3. Delete Product
-  const deleteProduct = async (id: number) => {
-    if (!confirm("Are you sure you want to delete this menu item?")) return;
+  const deleteProduct = (id: number) => {
+    setConfirmState({
+      title: "Delete Menu Item?",
+      message: "This pastry will be permanently removed from your live menu.",
+      confirmLabel: "Delete Item",
+      onConfirm: async () => {
+        setConfirmState(null);
+        setProducts((prev) => prev.filter((p) => p.id !== id));
 
-    setProducts((prev) => prev.filter((p) => p.id !== id));
-
-    try {
-      const res = await fetch(`/api/products/${id}`, { method: "DELETE" });
-      if (!res.ok) {
-        fetchProducts();
-      }
-    } catch (error) {
-      console.error("Delete failed:", error);
-      fetchProducts();
-    }
+        try {
+          const res = await fetch(`/api/products/${id}`, { method: "DELETE" });
+          if (res.ok) {
+            showToast("success", "Menu item deleted.");
+          } else {
+            fetchProducts();
+            showToast("error", "Failed to delete menu item.");
+          }
+        } catch (error) {
+          console.error("Delete failed:", error);
+          fetchProducts();
+          showToast("error", "Network error while deleting menu item.");
+        }
+      },
+    });
   };
 
   // 4. Toggle Stock Availability
@@ -328,12 +383,13 @@ export default function AdminPage() {
           prev.map((p) => (p.id === updated.id ? { ...p, ...updated } : p))
         );
         setEditingProduct(null);
+        showToast("success", `"${updated.name}" updated.`);
       } else {
-        alert("Failed to update item.");
+        showToast("error", "Failed to update item. Please check values.");
       }
     } catch (err) {
       console.error(err);
-      alert("Error saving item.");
+      showToast("error", "Network error while saving item.");
     } finally {
       setIsSavingEdit(false);
     }
@@ -366,12 +422,13 @@ export default function AdminPage() {
           description: "Handmade daily in small batches with premium organic ingredients.",
           popular: false,
         });
+        showToast("success", `"${created.name}" added to the menu.`);
       } else {
-        alert("Failed to create product. Please verify price.");
+        showToast("error", "Failed to create product. Please verify price.");
       }
     } catch (err) {
       console.error(err);
-      alert("Error creating product.");
+      showToast("error", "Network error while creating product.");
     } finally {
       setIsSavingNewProduct(false);
     }
@@ -392,7 +449,7 @@ export default function AdminPage() {
               <span className="text-xs text-gray-500 font-medium">Logged in as Administrator</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-heading font-black text-gray-900 flex items-center gap-2">
-              Store & Kitchen Management 👑
+              Store & Kitchen Management <Crown size={28} className="text-amber-500" aria-hidden="true" />
             </h1>
           </div>
 
@@ -473,36 +530,45 @@ export default function AdminPage() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex gap-2 sm:gap-3 mb-8 overflow-x-auto pb-2">
+        <div className="flex gap-2 sm:gap-3 mb-8 overflow-x-auto pb-2" role="tablist" aria-label="Admin sections">
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "orders"}
             onClick={() => setActiveTab("orders")}
-            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
               activeTab === "orders"
                 ? "bg-black text-white shadow-md scale-105"
-                : "bg-white text-gray-600 border border-gray-200 hover:border-gray-400"
+                : "bg-white text-gray-700 border border-gray-200 hover:border-gray-400"
             }`}
           >
-            📦 Kitchen Orders ({orders.length})
+            <Package size={16} aria-hidden="true" /> Kitchen Orders ({orders.length})
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "prep"}
             onClick={() => setActiveTab("prep")}
-            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
               activeTab === "prep"
                 ? "bg-black text-white shadow-md scale-105"
-                : "bg-white text-gray-600 border border-gray-200 hover:border-gray-400"
+                : "bg-white text-gray-700 border border-gray-200 hover:border-gray-400"
             }`}
           >
-            <ChefHat size={16} /> Baker&apos;s Prep List ({kitchenPrepList.length} items)
+            <ChefHat size={16} aria-hidden="true" /> Baker&apos;s Prep List ({kitchenPrepList.length} items)
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "menu"}
             onClick={() => setActiveTab("menu")}
-            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
               activeTab === "menu"
                 ? "bg-black text-white shadow-md scale-105"
-                : "bg-white text-gray-600 border border-gray-200 hover:border-gray-400"
+                : "bg-white text-gray-700 border border-gray-200 hover:border-gray-400"
             }`}
           >
-            🍩 Menu & Stock Manager ({products.length})
+            <Cookie size={16} aria-hidden="true" /> Menu & Stock Manager ({products.length})
           </button>
         </div>
 
@@ -533,17 +599,20 @@ export default function AdminPage() {
                 <Search size={16} className="absolute left-3 text-gray-400 pointer-events-none" />
                 <input
                   type="text"
+                  aria-label="Search orders by customer, ID, or pickup slot"
                   placeholder="Search customer, #ID, slot..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2 bg-gray-50 border border-gray-200 rounded-full text-xs focus:outline-none focus:border-pink-500 focus:bg-white transition"
+                  className="w-full pl-9 pr-8 py-2 bg-gray-50 border border-gray-200 rounded-full text-xs text-gray-900 placeholder:text-gray-500 focus:border-pink-500 focus:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition"
                 />
                 {searchQuery && (
                   <button
+                    type="button"
+                    aria-label="Clear order search"
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-2.5 p-1 text-gray-400 hover:text-gray-600 rounded-full cursor-pointer"
+                    className="absolute right-2.5 p-1 text-gray-500 hover:text-gray-800 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
-                    <X size={12} />
+                    <X size={12} aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -552,10 +621,12 @@ export default function AdminPage() {
             {/* Orders List */}
             <div className="space-y-4">
               {filteredOrders.length === 0 ? (
-                <div className="bg-white p-12 rounded-3xl border border-dashed border-gray-200 text-center text-gray-400">
-                  <p className="text-3xl mb-2">📦</p>
+                <div className="bg-white p-12 rounded-3xl border border-dashed border-gray-200 text-center text-gray-500">
+                  <div className="w-12 h-12 rounded-2xl bg-gray-50 text-gray-500 flex items-center justify-center mx-auto mb-3">
+                    <Package size={24} aria-hidden="true" />
+                  </div>
                   <p className="text-base font-bold text-gray-700">No orders matching filter</p>
-                  <p className="text-xs text-gray-400 mt-1">Try resetting the filter or search query</p>
+                  <p className="text-xs text-gray-500 mt-1">Try resetting the filter or search query</p>
                 </div>
               ) : (
                 filteredOrders.map((order) => {
@@ -645,43 +716,49 @@ export default function AdminPage() {
                         <div className="flex flex-col gap-2 shrink-0">
                           {order.status !== "Ready" && order.status !== "Completed" && (
                             <button
+                              type="button"
                               onClick={() => updateStatus(order.id, "Ready")}
                               disabled={isActionBusy}
-                              className="text-xs font-bold px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer"
+                              className="text-xs font-bold px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                             >
-                              Mark Ready 📦
+                              <Package size={14} aria-hidden="true" /> Mark Ready
                             </button>
                           )}
                           {order.status === "Ready" && (
                             <button
+                              type="button"
                               onClick={() => updateStatus(order.id, "Completed")}
                               disabled={isActionBusy}
-                              className="text-xs font-bold px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white shadow-sm transition cursor-pointer flex items-center justify-center gap-1"
+                              className="text-xs font-bold px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white shadow-sm transition cursor-pointer flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
                             >
-                              <CheckCircle2 size={14} /> Collected!
+                              <CheckCircle2 size={14} aria-hidden="true" /> Collected!
                             </button>
                           )}
                           {order.status === "Completed" && (
-                            <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-500 text-center">
-                              Order Completed ✅
+                            <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 text-center inline-flex items-center justify-center gap-1">
+                              <CheckCircle2 size={13} aria-hidden="true" /> Order Completed
                             </span>
                           )}
 
                           <div className="flex items-center gap-1.5">
                             <button
+                              type="button"
                               onClick={() => window.print()}
-                              className="flex-1 text-[11px] font-bold p-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer"
+                              className="flex-1 text-[11px] font-bold p-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition flex items-center justify-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                               title="Print Kitchen Ticket"
+                              aria-label={`Print ticket for order #${order.id}`}
                             >
-                              <Printer size={12} /> Slip
+                              <Printer size={12} aria-hidden="true" /> Slip
                             </button>
                             <button
+                              type="button"
                               onClick={() => deleteOrder(order.id)}
                               disabled={isActionBusy}
-                              className="text-[11px] font-bold p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition cursor-pointer"
+                              className="text-[11px] font-bold p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                               title="Delete / Cancel Order"
+                              aria-label={`Delete order #${order.id}`}
                             >
-                              <Trash2 size={13} />
+                              <Trash2 size={13} aria-hidden="true" />
                             </button>
                           </div>
                         </div>
@@ -715,10 +792,12 @@ export default function AdminPage() {
             </div>
 
             {kitchenPrepList.length === 0 ? (
-              <div className="text-center py-12 text-gray-400">
-                <p className="text-3xl mb-2">✨</p>
+              <div className="text-center py-12 text-gray-500">
+                <div className="w-12 h-12 rounded-2xl bg-pink-50 text-primary flex items-center justify-center mx-auto mb-3">
+                  <Sparkles size={24} aria-hidden="true" />
+                </div>
                 <p className="text-base font-bold text-gray-700">All prep complete!</p>
-                <p className="text-xs text-gray-400 mt-1">No pending pastries in the kitchen queue right now.</p>
+                <p className="text-xs text-gray-500 mt-1">No pending pastries in the kitchen queue right now.</p>
               </div>
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -820,17 +899,21 @@ export default function AdminPage() {
                   <div className="flex items-center gap-2 sm:gap-3">
                     {/* Quick Edit Button */}
                     <button
+                      type="button"
                       onClick={() => setEditingProduct(p)}
-                      className="p-2 text-gray-500 hover:text-black hover:bg-gray-100 rounded-full transition cursor-pointer"
+                      className="p-2 text-gray-600 hover:text-black hover:bg-gray-100 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       title="Edit Item Details"
+                      aria-label={`Edit ${p.name}`}
                     >
-                      <Edit3 size={16} />
+                      <Edit3 size={16} aria-hidden="true" />
                     </button>
 
                     {/* Stock Status Toggle */}
                     <button
+                      type="button"
                       onClick={() => toggleStock(p)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer shadow-xs ${
+                      aria-label={`Mark ${p.name} as ${p.inStock ? "sold out" : "in stock"}`}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                         p.inStock
                           ? "bg-green-100 text-green-700 hover:bg-green-200"
                           : "bg-red-100 text-red-700 hover:bg-red-200"
@@ -841,11 +924,13 @@ export default function AdminPage() {
 
                     {/* Delete Button */}
                     <button
+                      type="button"
                       onClick={() => deleteProduct(p.id)}
-                      className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition cursor-pointer"
+                      className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-full transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                       title="Delete item"
+                      aria-label={`Delete ${p.name}`}
                     >
-                      <Trash2 size={16} />
+                      <Trash2 size={16} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -862,17 +947,22 @@ export default function AdminPage() {
           onClick={() => setEditingProduct(null)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="edit-item-modal-title"
             className="bg-white rounded-[2.5rem] p-6 md:p-8 max-w-md w-full shadow-2xl border border-gray-100 relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
+              aria-label="Close edit item modal"
               onClick={() => setEditingProduct(null)}
-              className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <X size={20} />
+              <X size={20} aria-hidden="true" />
             </button>
 
-            <h2 className="text-xl font-heading font-black text-gray-900 mb-1">
+            <h2 id="edit-item-modal-title" className="text-xl font-heading font-black text-gray-900 mb-1">
               Edit Menu Item
             </h2>
             <p className="text-xs text-gray-400 mb-6">Modify price, name, or description</p>
@@ -1002,20 +1092,25 @@ export default function AdminPage() {
           onClick={() => setIsAddingProduct(false)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-product-modal-title"
             className="bg-white rounded-[2.5rem] p-6 md:p-8 max-w-lg w-full shadow-2xl border border-gray-100 relative max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
+              aria-label="Close add pastry modal"
               onClick={() => setIsAddingProduct(false)}
-              className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <X size={20} />
+              <X size={20} aria-hidden="true" />
             </button>
 
             <span className="text-xs font-bold text-pink-600 uppercase tracking-widest">
               Live Menu Manager
             </span>
-            <h2 className="text-2xl font-heading font-black text-gray-900 mb-1">
+            <h2 id="add-product-modal-title" className="text-2xl font-heading font-black text-gray-900 mb-1">
               Add New Pastry
             </h2>
             <p className="text-xs text-gray-400 mb-6">Instantly appears on your bakery storefront</p>
@@ -1141,11 +1236,79 @@ export default function AdminPage() {
                   disabled={isSavingNewProduct}
                   className="flex-1 bg-primary text-white py-3 rounded-full font-bold text-xs hover:bg-pink-600 transition flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
                 >
-                  <PlusCircle size={16} /> {isSavingNewProduct ? "Saving..." : "Add to Menu"}
+                  <PlusCircle size={16} aria-hidden="true" /> {isSavingNewProduct ? "Saving..." : "Add to Menu"}
                 </button>
               </div>
             </form>
           </div>
+        </div>
+      )}
+
+      {/* CONFIRMATION DIALOG */}
+      {confirmState && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-150"
+          onClick={() => setConfirmState(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirm-dialog-title"
+            className="bg-white rounded-[2rem] p-6 md:p-8 max-w-sm w-full shadow-2xl border border-gray-100 text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
+              <Trash2 size={22} aria-hidden="true" />
+            </div>
+            <h2 id="confirm-dialog-title" className="text-xl font-heading font-black text-gray-900 mb-2">
+              {confirmState.title}
+            </h2>
+            <p className="text-xs text-gray-600 mb-6">{confirmState.message}</p>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => setConfirmState(null)}
+                className="flex-1 min-h-11 bg-gray-100 text-gray-700 rounded-full font-bold text-xs hover:bg-gray-200 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmState.onConfirm}
+                className="flex-1 min-h-11 bg-red-600 text-white rounded-full font-bold text-xs hover:bg-red-700 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+              >
+                {confirmState.confirmLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TOAST NOTIFICATION */}
+      {toast && (
+        <div
+          role={toast.type === "error" ? "alert" : "status"}
+          aria-live="polite"
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold animate-in fade-in duration-200 ${
+            toast.type === "success"
+              ? "bg-white border-green-200 text-green-800"
+              : "bg-white border-red-200 text-red-800"
+          }`}
+        >
+          {toast.type === "success" ? (
+            <CheckCircle2 size={18} className="text-green-600 shrink-0" aria-hidden="true" />
+          ) : (
+            <AlertCircle size={18} className="text-red-600 shrink-0" aria-hidden="true" />
+          )}
+          <span>{toast.message}</span>
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={() => setToast(null)}
+            className="p-1 text-gray-500 hover:text-gray-800 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <X size={14} aria-hidden="true" />
+          </button>
         </div>
       )}
     </div>

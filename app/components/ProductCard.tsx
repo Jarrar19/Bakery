@@ -105,13 +105,16 @@ export default function ProductCard({
 
           {/* FAVORITE BUTTON */}
           <button
+            type="button"
             onClick={handleFavoriteClick}
-            className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-gray-400 hover:text-red-500 hover:scale-110 transition cursor-pointer"
-            aria-label="Add to favorites"
+            className="absolute top-2.5 right-2.5 z-20 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-gray-500 hover:text-red-500 hover:scale-105 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label={isFav ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`}
+            aria-pressed={isFav}
           >
             <Heart
-              size={16}
-              className={isFav ? "fill-red-500 text-red-500" : "text-gray-400"}
+              size={18}
+              aria-hidden="true"
+              className={isFav ? "fill-red-500 text-red-500" : "text-gray-500"}
             />
           </button>
 
@@ -129,6 +132,7 @@ export default function ProductCard({
               src={product.image}
               alt={product.name}
               fill
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, (max-width: 1280px) 30vw, 23vw"
               className="object-contain p-4 group-hover:scale-110 transition-transform duration-500"
             />
           </Link>
@@ -142,14 +146,14 @@ export default function ProductCard({
             </span>
           </div>
 
-          <Link href={`/product/${product.id}`} className="block group-hover:text-primary transition-colors">
+          <Link href={`/product/${product.id}`} className="block group-hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
             <h3 className="font-heading font-bold text-base md:text-lg text-gray-900 leading-snug mb-1 truncate">
               {product.name}
             </h3>
           </Link>
 
           {product.description && (
-            <p className="text-xs text-gray-500 line-clamp-1 mb-3">
+            <p className="text-xs text-gray-600 line-clamp-1 mb-3">
               {product.description}
             </p>
           )}
@@ -159,18 +163,19 @@ export default function ProductCard({
       {/* FOOTER: PRICE & ADD BUTTON */}
       <div className="flex justify-between items-center pt-2 px-1 border-t border-gray-50 mt-1">
         <div>
-          <span className="text-[10px] text-gray-400 font-bold uppercase block">Price</span>
+          <span className="text-[10px] text-gray-500 font-bold uppercase block">Price</span>
           <span className="font-heading font-black text-xl text-gray-900">
             ${Number(product.price).toFixed(2)}
           </span>
         </div>
 
         <button
+          type="button"
           onClick={handleAddToCart}
           disabled={isSoldOut}
-          className={`h-11 px-4 rounded-full flex items-center justify-center gap-1.5 font-bold text-xs transition-all shadow-md cursor-pointer ${
+          className={`h-11 px-4 rounded-full flex items-center justify-center gap-1.5 font-bold text-xs transition-all shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
             isSoldOut
-              ? "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
+              ? "bg-gray-200 text-gray-500 cursor-not-allowed shadow-none"
               : justAdded
               ? "bg-green-600 text-white shadow-green-100 scale-105"
               : "bg-black text-white hover:bg-primary hover:scale-105 active:scale-95 shadow-pink-100"

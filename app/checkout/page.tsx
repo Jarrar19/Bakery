@@ -13,6 +13,8 @@ import {
   FileText,
   AlertCircle,
   Wallet,
+  Package,
+  Lock,
 } from "lucide-react";
 import Image from "next/image";
 import OrderQrCode from "@/app/components/OrderQrCode";
@@ -208,13 +210,13 @@ export default function CheckoutPage() {
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
               href="/orders"
-              className="flex-1 bg-primary text-white py-3.5 px-6 rounded-full font-bold shadow-md hover:bg-pink-600 transition"
+              className="flex-1 bg-primary text-white py-3.5 px-6 rounded-full font-bold shadow-md hover:bg-pink-600 transition inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-              Track Order & View Pass 📦
+              <Package size={16} aria-hidden="true" /> Track Order & View Pass
             </Link>
             <Link
               href="/"
-              className="flex-1 bg-gray-100 text-gray-700 py-3.5 px-6 rounded-full font-bold hover:bg-gray-200 transition"
+              className="flex-1 bg-gray-100 text-gray-700 py-3.5 px-6 rounded-full font-bold hover:bg-gray-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Back to Menu
             </Link>
@@ -228,12 +230,14 @@ export default function CheckoutPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FDFBF7] p-6">
         <div className="text-center bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 max-w-md w-full">
-          <div className="text-5xl mb-4">🛒</div>
+          <div className="w-14 h-14 rounded-2xl bg-pink-50 text-primary flex items-center justify-center mx-auto mb-4">
+            <ShoppingBag size={28} aria-hidden="true" />
+          </div>
           <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">Your cart is empty</h1>
-          <p className="text-gray-500 text-sm mb-6">Select your favorite treats to proceed with checkout.</p>
+          <p className="text-gray-600 text-sm mb-6">Select your favorite treats to proceed with checkout.</p>
           <Link
             href="/"
-            className="inline-block bg-primary text-white px-8 py-3 rounded-full font-bold hover:bg-pink-600 transition shadow-md"
+            className="inline-block bg-primary text-white px-8 py-3 rounded-full font-bold hover:bg-pink-600 transition shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Explore Bakery Menu
           </Link>
@@ -447,8 +451,9 @@ export default function CheckoutPage() {
                 <ShieldCheck size={20} />
                 {isSubmitting ? "Confirming Pre-order..." : `Confirm Pre-order (50% Deposit: $${payNowTotal.toFixed(2)})`}
               </button>
-              <p className="text-center text-xs text-gray-400 mt-3 flex items-center justify-center gap-1">
-                <span>🔒 Server-verified pricing & stock • Remaining ${payLaterTotal.toFixed(2)} due on pickup</span>
+              <p className="text-center text-xs text-gray-500 mt-3 flex items-center justify-center gap-1.5">
+                <Lock size={13} aria-hidden="true" />
+                <span>Server-verified pricing & stock • Remaining ${payLaterTotal.toFixed(2)} due on pickup</span>
               </p>
             </div>
           </form>
@@ -470,7 +475,7 @@ export default function CheckoutPage() {
               <div key={item.id} className="flex justify-between items-center border-b border-gray-50 pb-3">
                 <div className="flex items-center gap-3">
                   <div className="w-14 h-14 bg-gray-50 rounded-xl relative overflow-hidden flex-shrink-0 border border-gray-100">
-                    <Image src={item.image} alt={item.name} fill className="object-contain p-1" />
+                    <Image src={item.image} alt={item.name} fill sizes="56px" className="object-contain p-1" />
                   </div>
                   <div>
                     <p className="font-bold text-gray-800 text-sm leading-tight">{item.name}</p>

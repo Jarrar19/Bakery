@@ -4,6 +4,7 @@ import "./globals.css";
 import { CartProvider } from "./context/CartContext";
 import Navbar from "./components/Navbar";
 import CartSidebar from "./components/CartSidebar";
+import Footer from "./components/Footer";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka" });
@@ -37,11 +38,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${dmSans.variable} ${fredoka.variable} antialiased font-body`}>
+      <body className={`${dmSans.variable} ${fredoka.variable} antialiased font-body min-h-screen flex flex-col`}>
         <CartProvider>
           <Navbar />
           <CartSidebar />
-          {children}
+          <div className="flex-1">{children}</div>
+          <Footer />
         </CartProvider>
       </body>
     </html>

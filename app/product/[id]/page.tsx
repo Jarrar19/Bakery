@@ -66,6 +66,8 @@ export default async function ProductPage({
                src={product.image} 
                alt={product.name}
                fill
+               priority
+               sizes="(max-width: 768px) 90vw, 45vw"
                className="object-contain drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"
              />
            </div>

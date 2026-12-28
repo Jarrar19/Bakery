@@ -14,6 +14,8 @@ import {
   PackageCheck,
   CheckCheck,
   FileText,
+  Package,
+  Cookie,
 } from "lucide-react";
 import Image from "next/image";
 import OrderQrCode from "@/app/components/OrderQrCode";
@@ -115,6 +117,17 @@ export default function MyOrdersPage() {
     };
   }, [fetchAndSync]);
 
+  useEffect(() => {
+    if (!selectedOrderPass) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedOrderPass(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedOrderPass]);
+
   const handleManualRefresh = async () => {
     setIsSyncing(true);
     const updated = await fetchAndSync();
@@ -175,16 +188,18 @@ export default function MyOrdersPage() {
     return (
       <div className="min-h-screen bg-[#FDFBF7] flex flex-col items-center justify-center text-center p-6">
         <div className="bg-white p-10 md:p-12 rounded-[2.5rem] shadow-sm border border-gray-100 max-w-md w-full">
-          <div className="text-5xl mb-4">📦</div>
+          <div className="w-14 h-14 rounded-2xl bg-pink-50 text-primary flex items-center justify-center mx-auto mb-4">
+            <Package size={28} aria-hidden="true" />
+          </div>
           <h1 className="text-3xl font-heading font-black text-gray-900 mb-3">No Past Orders</h1>
-          <p className="text-gray-500 mb-8 text-sm leading-relaxed">
+          <p className="text-gray-600 mb-8 text-sm leading-relaxed">
             You haven&apos;t placed any orders yet. Treat yourself to our daily handmade pastries!
           </p>
           <Link
             href="/"
-            className="inline-block bg-primary text-white px-8 py-3.5 rounded-full font-bold shadow-md hover:bg-pink-600 transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 bg-primary text-white px-8 py-3.5 rounded-full font-bold shadow-md hover:bg-pink-600 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            Start Ordering 🍩
+            <Cookie size={16} aria-hidden="true" /> Start Ordering
           </Link>
         </div>
       </div>
@@ -397,21 +412,26 @@ export default function MyOrdersPage() {
           onClick={() => setSelectedOrderPass(null)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pickup-pass-title"
             className="bg-white rounded-[2.5rem] p-6 md:p-8 max-w-sm w-full shadow-2xl border border-gray-100 relative text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
+              aria-label="Close pickup pass"
               onClick={() => setSelectedOrderPass(null)}
-              className="absolute top-5 right-5 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <X size={20} />
+              <X size={20} aria-hidden="true" />
             </button>
 
             <span className="inline-block bg-pink-100 text-pink-700 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
               Store Pickup Pass
             </span>
 
-            <h2 className="text-2xl font-heading font-black text-gray-900">
+            <h2 id="pickup-pass-title" className="text-2xl font-heading font-black text-gray-900">
               Order #{selectedOrderPass.id}
             </h2>
             <p className="text-xs text-gray-500 mb-6">
