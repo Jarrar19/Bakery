@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ShoppingBag, Package, Settings, Menu, X } from "lucide-react";
+import { ShoppingBag, Menu, X } from "lucide-react";
 import { useCart } from "@/app/context/CartContext";
 
 export default function Navbar() {
@@ -21,119 +21,116 @@ export default function Navbar() {
   }, [isMobileMenuOpen]);
 
   return (
-    <nav aria-label="Main navigation" className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-100">
-      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo */}
+    <nav
+      aria-label="Main navigation"
+      className="sticky top-0 z-50 w-full bg-[#F6F1E8]/95 backdrop-blur-md border-b border-[#DFD3C3]"
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-10 h-20 flex justify-between items-center">
+        {/* Wordmark */}
         <Link
           href="/"
           onClick={() => setIsMobileMenuOpen(false)}
-          className="flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
+          className="flex flex-col leading-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
         >
-          <span className="text-3xl font-heading font-black text-primary tracking-tighter hover:scale-105 transition-transform cursor-pointer inline-block">
-            SweetSpot.
+          <span className="font-heading text-2xl md:text-[1.7rem] font-semibold tracking-tight text-[#231712] group-hover:text-[#9A4A28] transition-colors">
+            SweetSpot
+          </span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#635147] mt-1">
+            Bakehouse
           </span>
         </Link>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 gap-6 items-center font-bold text-gray-600">
-          <Link href="/" className="hover:text-primary transition text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded">
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-9 text-[12px] font-medium uppercase tracking-[0.16em] text-[#635147]">
+          <Link
+            href="/"
+            className="hover:text-[#231712] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
+          >
             Menu
           </Link>
-          <Link href="/about" className="hover:text-primary transition text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded">
-            About
+          <Link
+            href="/about"
+            className="hover:text-[#231712] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
+          >
+            Our Story
           </Link>
-          <Link href="/locations" className="hover:text-primary transition text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded">
+          <Link
+            href="/locations"
+            className="hover:text-[#231712] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
+          >
             Locations
           </Link>
           <Link
             href="/orders"
-            className="hover:text-primary transition text-gray-900 text-sm inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded"
+            className="hover:text-[#231712] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
           >
-            <Package size={16} aria-hidden="true" /> My Orders
+            Orders
           </Link>
-          {/* Use full navigation so Next.js never prefetches /admin on public pages */}
+          {/* Full navigation prevents Next.js from prefetching /admin on public pages */}
           <a
             href="/admin"
-            className="text-xs bg-gray-100 hover:bg-pink-50 text-gray-700 hover:text-pink-600 px-3 py-1.5 rounded-full border border-gray-200 hover:border-pink-200 transition flex items-center gap-1 font-extrabold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="hover:text-[#9A4A28] transition-colors border-l border-[#DFD3C3] pl-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
           >
-            <Settings size={14} aria-hidden="true" /> Admin
+            Staff
           </a>
         </div>
 
-        {/* Right Side: Cart & Mobile Menu Toggle */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Cart Button */}
+        {/* Right Controls */}
+        <div className="flex items-center gap-3">
           <button
             type="button"
             suppressHydrationWarning={true}
             onClick={() => setIsCartOpen(true)}
-            aria-label={`Open cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
-            className="relative flex-shrink-0 flex items-center gap-2 bg-white min-h-11 px-4 sm:px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all border border-gray-100 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            aria-label={`Open bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+            className="min-h-11 px-4 md:px-5 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] text-xs font-medium uppercase tracking-[0.14em] flex items-center gap-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
           >
-            <ShoppingBag size={20} className="text-primary group-hover:scale-110 transition-transform" aria-hidden="true" />
-            <span className="hidden sm:inline font-bold text-gray-700">Cart</span>
-
-            {cartCount > 0 && (
-              <span aria-hidden="true" className="absolute -top-2 -right-2 bg-primary text-white text-xs font-bold w-6 h-6 flex items-center justify-center rounded-full shadow-md animate-in zoom-in">
-                {cartCount}
-              </span>
-            )}
+            <ShoppingBag size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">Bag</span>
+            <span className="inline-flex items-center justify-center min-w-5 h-5 px-1 bg-[#F6F1E8] text-[#231712] text-[11px] font-bold">
+              {cartCount}
+            </span>
           </button>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="md:hidden w-11 h-11 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:border-gray-400 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="md:hidden w-11 h-11 border border-[#DFD3C3] bg-[#FFFDF9] flex items-center justify-center text-[#231712] hover:border-[#231712] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
           >
             {isMobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Navigation */}
+      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-2 shadow-lg animate-in fade-in duration-150"
+          className="md:hidden border-t border-[#DFD3C3] bg-[#FFFDF9] px-5 py-4 space-y-1"
         >
-          <Link
-            href="/"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center min-h-11 px-4 rounded-xl font-bold text-gray-800 hover:bg-pink-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            Menu
-          </Link>
-          <Link
-            href="/about"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center min-h-11 px-4 rounded-xl font-bold text-gray-800 hover:bg-pink-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            About
-          </Link>
-          <Link
-            href="/locations"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center min-h-11 px-4 rounded-xl font-bold text-gray-800 hover:bg-pink-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            Locations
-          </Link>
-          <Link
-            href="/orders"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-2 min-h-11 px-4 rounded-xl font-bold text-gray-800 hover:bg-pink-50 hover:text-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <Package size={18} aria-hidden="true" /> My Orders
-          </Link>
+          {[
+            { href: "/", label: "Menu" },
+            { href: "/about", label: "Our Story" },
+            { href: "/locations", label: "Locations" },
+            { href: "/orders", label: "Track Orders" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center min-h-11 px-2 border-b border-[#EDE4D6] text-xs font-semibold uppercase tracking-[0.16em] text-[#231712] hover:text-[#9A4A28] transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
           <a
             href="/admin"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-2 min-h-11 px-4 rounded-xl font-bold text-gray-700 bg-gray-50 hover:bg-pink-50 hover:text-pink-700 border border-gray-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex items-center min-h-11 px-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#635147] hover:text-[#9A4A28] transition-colors"
           >
-            <Settings size={18} aria-hidden="true" /> Admin Portal
+            Staff Portal
           </a>
         </div>
       )}

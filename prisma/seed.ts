@@ -7,60 +7,59 @@ async function main() {
   const products = [
     {
       name: "Berry Blast Donut",
-      description: "A ring of pink perfection.",
+      description: "Brioche donut dipped in glossy natural raspberry glaze with crushed berry crumbs.",
       price: 4.50,
       category: "Donut",
-      image: "/donut-pink.png",
+      image: "/images/donut-berry.jpg",
       popular: true,
     },
     {
       name: "Choco Glaze",
-      description: "Rich dark chocolate.",
+      description: "Slow-fermented brioche finished in rich dark chocolate ganache and crisp cocoa toppings.",
       price: 4.00,
       category: "Donut",
-      image: "/donut-choco.png",
+      image: "/images/donut-choco.jpg",
       popular: true,
     },
     {
       name: "Vanilla Bean Slice",
-      description: "Creamy vanilla custard.",
+      description: "Tender vanilla sponge finished with a delicate sugar glaze and cultured butter crumb.",
       price: 6.50,
       category: "Cake",
-      image: "/cake-vanilla.png",
-      popular: true, // Changed to true so it shows up!
+      image: "/images/cake-vanilla.jpg",
+      popular: true,
     },
     {
       name: "Almond Croissant",
-      description: "Buttery and flaky.",
+      description: "72-hour laminated butter croissant baked golden to a crisp, honeycombed flake.",
       price: 5.00,
       category: "Pastry",
-      image: "/croissant.png",
+      image: "/images/croissant.jpg",
       popular: true,
     },
-    // --- Adding the missing two back ---
     {
       name: "Red Velvet Cupcake",
-      description: "Classic red velvet.",
+      description: "Velvety cocoa-berry cupcake topped with whipped cream frosting and fresh dark berries.",
       price: 3.75,
       category: "Cake",
-      image: "/cupcake-red.png", // Make sure you have this image or use a placeholder
+      image: "/images/cupcake-red.jpg",
       popular: true,
     },
     {
       name: "Lemon Drizzle",
-      description: "Zesty lemon cake.",
+      description: "Tender citrus bundt cake drizzled with tangy lemon glaze and crushed dried berries.",
       price: 3.50,
       category: "Cake",
-      image: "/cake-lemon.png", // Make sure you have this image
+      image: "/images/cake-lemon.jpg",
       popular: true,
-    }
+    },
   ];
 
   for (const product of products) {
     await prisma.product.create({ data: product })
   }
 
-  console.log('🍩 Database updated with 6 items!')
+  console.log('Database updated with 6 editorial items!')
 }
 
 main()

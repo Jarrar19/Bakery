@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, Ban, Heart, Sparkles, Check } from "lucide-react";
+import { Plus, Heart, Check, Ban } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useCart } from "../context/CartContext";
 import { useState } from "react";
@@ -54,7 +54,7 @@ export default function ProductCard({
     e.stopPropagation();
     const newStatus = !isFav;
     setInternalFav(newStatus);
-    
+
     if (onToggleFavorite) {
       onToggleFavorite(product.id);
     } else {
@@ -88,120 +88,113 @@ export default function ProductCard({
   };
 
   return (
-    <div
-      className={`relative group bg-white/85 backdrop-blur-md rounded-[2rem] p-4 transition-all duration-300 hover:-translate-y-1.5 border border-white/90 hover:border-pink-200 shadow-lg shadow-pink-100/40 hover:shadow-xl hover:shadow-pink-200/50 flex flex-col justify-between ${
-        isSoldOut ? "opacity-75 grayscale" : ""
+    <article
+      className={`group flex flex-col bg-[#FFFDF9] border border-[#DFD3C3] hover:border-[#9A4A28]/60 transition-colors duration-300 ${
+        isSoldOut ? "opacity-75" : ""
       }`}
     >
-      <div>
-        {/* IMAGE CONTAINER */}
-        <div className="relative aspect-square mb-4 overflow-hidden rounded-2xl bg-[#FDFBF7] cursor-pointer">
-          {/* POPULAR BADGE */}
-          {product.popular && !isSoldOut && (
-            <div className="absolute top-3 left-3 z-20">
-              <span className="bg-amber-400 text-amber-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm uppercase tracking-wider flex items-center gap-1">
-                <Sparkles size={10} /> Popular
-              </span>
-            </div>
-          )}
+      {/* Full-Bleed Editorial Photo */}
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EDE4D6]">
+        <Link href={`/product/${product.id}`} className="block w-full h-full">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+            className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+              isSoldOut ? "grayscale" : ""
+            }`}
+          />
+        </Link>
 
-          {/* FAVORITE BUTTON */}
-          <motion.button
-            type="button"
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.86 }}
-            transition={{ type: "spring", stiffness: 500, damping: 24 }}
-            onClick={handleFavoriteClick}
-            className="absolute top-2.5 right-2.5 z-20 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-gray-500 hover:text-red-500 hover:scale-105 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            aria-label={isFav ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`}
-            aria-pressed={isFav}
-          >
-            <Heart
-              size={18}
-              aria-hidden="true"
-              className={isFav ? "fill-red-500 text-red-500" : "text-gray-500"}
-            />
-          </motion.button>
+        {/* Minimal Editorial Badge */}
+        {product.popular && !isSoldOut && (
+          <span className="absolute top-3 left-3 bg-[#FFFDF9]/95 text-[#231712] text-[10px] font-semibold uppercase tracking-[0.2em] px-2.5 py-1 border border-[#DFD3C3]">
+            House Favorite
+          </span>
+        )}
 
-          {/* SOLD OUT OVERLAY */}
-          {isSoldOut && (
-            <div className="absolute inset-0 bg-black/20 backdrop-blur-[1px] flex items-center justify-center z-10">
-              <span className="bg-red-600 text-white text-xs font-black px-3.5 py-1.5 rounded-full shadow-lg uppercase tracking-wider">
-                Sold Out
-              </span>
-            </div>
-          )}
+        {isSoldOut && (
+          <div className="absolute inset-0 bg-[#231712]/45 flex items-center justify-center pointer-events-none">
+            <span className="bg-[#FFFDF9] text-[#231712] text-[10px] font-semibold uppercase tracking-[0.22em] px-3.5 py-1.5">
+              Sold Out Today
+            </span>
+          </div>
+        )}
 
-          <Link href={`/product/${product.id}`} className="block w-full h-full">
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, (max-width: 1280px) 30vw, 23vw"
-              className="object-contain p-4 group-hover:scale-110 transition-transform duration-500"
-            />
-          </Link>
-        </div>
+        {/* Save Favorite */}
+        <motion.button
+          type="button"
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.86 }}
+          transition={{ type: "spring", stiffness: 500, damping: 24 }}
+          onClick={handleFavoriteClick}
+          aria-label={isFav ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`}
+          aria-pressed={isFav}
+          className="absolute top-2 right-2 w-11 h-11 bg-[#FFFDF9]/90 hover:bg-[#FFFDF9] border border-[#DFD3C3]/80 flex items-center justify-center text-[#635147] hover:text-[#9A4A28] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
+        >
+          <Heart
+            size={16}
+            aria-hidden="true"
+            className={isFav ? "fill-[#9A4A28] text-[#9A4A28]" : ""}
+          />
+        </motion.button>
+      </div>
 
-        {/* TEXT DETAILS */}
-        <div className="px-1">
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-[10px] font-black text-pink-500 uppercase tracking-widest bg-pink-50 px-2 py-0.5 rounded-md">
-              {product.category || "Pastry"}
+      {/* Editorial Metadata */}
+      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+        <div>
+          <div className="flex items-baseline justify-between gap-3 mb-1.5">
+            <Link
+              href={`/product/${product.id}`}
+              className="font-heading text-xl font-medium text-[#231712] group-hover:text-[#9A4A28] transition-colors leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
+            >
+              {product.name}
+            </Link>
+            <span className="font-body text-base font-semibold text-[#231712] shrink-0">
+              ${Number(product.price).toFixed(2)}
             </span>
           </div>
 
-          <Link href={`/product/${product.id}`} className="block group-hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
-            <h3 className="font-heading font-bold text-base md:text-lg text-gray-900 leading-snug mb-1 truncate">
-              {product.name}
-            </h3>
-          </Link>
+          <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#9A4A28] mb-2">
+            {product.category || "Pastry"}
+          </p>
 
           {product.description && (
-            <p className="text-xs text-gray-600 line-clamp-1 mb-3">
+            <p className="text-sm text-[#635147] line-clamp-2 leading-relaxed">
               {product.description}
             </p>
           )}
         </div>
-      </div>
-
-      {/* FOOTER: PRICE & ADD BUTTON */}
-      <div className="flex justify-between items-center pt-2 px-1 border-t border-gray-50 mt-1">
-        <div>
-          <span className="text-[10px] text-gray-500 font-bold uppercase block">Price</span>
-          <span className="font-heading font-black text-xl text-gray-900">
-            ${Number(product.price).toFixed(2)}
-          </span>
-        </div>
 
         <motion.button
           type="button"
-          whileTap={shouldReduceMotion || isSoldOut ? undefined : { scale: 0.94 }}
-          transition={{ type: "spring", stiffness: 480, damping: 24 }}
+          whileTap={shouldReduceMotion || isSoldOut ? undefined : { scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 450, damping: 26 }}
           onClick={handleAddToCart}
           disabled={isSoldOut}
-          className={`h-11 px-4 rounded-full flex items-center justify-center gap-1.5 font-bold text-xs transition-all shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+          className={`w-full min-h-11 text-[11px] font-semibold uppercase tracking-[0.18em] flex items-center justify-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 ${
             isSoldOut
-              ? "bg-gray-200 text-gray-500 cursor-not-allowed shadow-none"
+              ? "bg-[#EDE4D6] text-[#635147] cursor-not-allowed"
               : justAdded
-              ? "bg-green-600 text-white shadow-green-100 scale-105"
-              : "bg-black text-white hover:bg-primary hover:scale-105 shadow-pink-100"
+              ? "bg-[#4B5A45] text-[#FFFDF9]"
+              : "bg-[#231712] text-[#F6F1E8] hover:bg-[#9A4A28]"
           }`}
         >
           {isSoldOut ? (
             <>
-              <Ban size={14} /> Sold Out
+              <Ban size={14} aria-hidden="true" /> Sold Out
             </>
           ) : justAdded ? (
             <>
-              <Check size={14} /> Added!
+              <Check size={14} aria-hidden="true" /> Added to Bag
             </>
           ) : (
             <>
-              <Plus size={16} /> Add to Cart
+              <Plus size={14} aria-hidden="true" /> Add to Bag
             </>
           )}
         </motion.button>
       </div>
-    </div>
+    </article>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fredoka } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "./context/CartContext";
 import Navbar from "./components/Navbar";
@@ -8,25 +8,25 @@ import Footer from "./components/Footer";
 import FloatingMobileCart from "./components/FloatingMobileCart";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka" });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 
 export const metadata: Metadata = {
-  title: "SweetSpot | Artisan Bakery & Daily Pastry Bar",
+  title: "SweetSpot Bakehouse | Small-Batch Artisan Bakery",
   description:
-    "Fresh, handmade artisan pastries baked daily with organic ingredients. Pre-order online with a 50% deposit for fast store pickup!",
+    "Small-batch viennoiserie, cakes, and brioche baked before dawn with heritage flour and cultured butter. Reserve online for timed store pickup.",
   keywords: [
-    "bakery",
-    "artisan pastries",
-    "fresh donuts",
-    "croissants",
+    "artisan bakery",
+    "bakehouse",
+    "almond croissant",
+    "brioche donuts",
     "custom cakes",
-    "store pickup",
+    "bakery pickup",
   ],
   openGraph: {
-    title: "SweetSpot | Artisan Bakery & Daily Pastry Bar",
+    title: "SweetSpot Bakehouse | Small-Batch Artisan Bakery",
     description:
-      "Handcrafted pastries baked daily with organic ingredients. Pre-order online for fast store pickup.",
-    siteName: "SweetSpot Bakery",
+      "Small-batch pastries baked before dawn. Pre-order online with a 50% deposit for timed pickup.",
+    siteName: "SweetSpot Bakehouse",
     locale: "en_US",
     type: "website",
   },
@@ -39,7 +39,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${dmSans.variable} ${fredoka.variable} antialiased font-body min-h-screen flex flex-col`}>
+      <body
+        className={`${dmSans.variable} ${fraunces.variable} antialiased font-body bg-[#F6F1E8] text-[#231712] min-h-screen flex flex-col`}
+      >
         <CartProvider>
           <Navbar />
           <CartSidebar />

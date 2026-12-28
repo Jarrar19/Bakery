@@ -24,27 +24,28 @@ export default function AddToCartButton({ product }: ButtonProps) {
 
   return (
     <button
+      type="button"
       onClick={handleAdd}
       disabled={isSoldOut}
-      className={`flex-1 py-4 px-8 rounded-full font-bold text-lg shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer ${
+      className={`flex-1 min-h-14 px-8 text-xs font-semibold uppercase tracking-[0.22em] transition-colors flex items-center justify-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 ${
         isSoldOut
-          ? "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
+          ? "bg-[#EDE4D6] text-[#635147] cursor-not-allowed"
           : justAdded
-          ? "bg-green-600 text-white shadow-green-200 scale-105"
-          : "bg-primary text-white hover:bg-pink-600 hover:-translate-y-1 shadow-pink-200"
+          ? "bg-[#4B5A45] text-[#FFFDF9]"
+          : "bg-[#231712] text-[#F6F1E8] hover:bg-[#9A4A28]"
       }`}
     >
       {isSoldOut ? (
         <>
-          <Ban size={20} /> Sold Out
+          <Ban size={16} aria-hidden="true" /> Sold Out Today
         </>
       ) : justAdded ? (
         <>
-          <Check size={20} /> Added to Cart!
+          <Check size={16} aria-hidden="true" /> Added to Bag
         </>
       ) : (
         <>
-          <ShoppingBag size={20} /> Add to Order
+          <ShoppingBag size={16} aria-hidden="true" /> Add to Bag
         </>
       )}
     </button>

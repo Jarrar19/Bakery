@@ -66,15 +66,14 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-pink-50 flex items-center justify-center p-8 border border-pink-100/50">
-            <div className="relative w-full h-full">
-              <Image
-                src="/croissant.png"
-                alt="SweetSpot freshly baked artisan croissant"
-                fill
-                className="object-contain hover:scale-105 transition-transform duration-500"
-              />
-            </div>
+          <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-[#EDE4D6] border border-[#DFD3C3]">
+            <Image
+              src="/images/croissant.jpg"
+              alt="Freshly baked artisan croissants on parchment at SweetSpot Bakehouse"
+              fill
+              sizes="(max-width: 768px) 92vw, 44vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>

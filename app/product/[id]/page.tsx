@@ -6,12 +6,11 @@ import Link from "next/link";
 import AddToCartButton from "@/app/components/AddToCartButton";
 import { parsePositiveIntId } from "@/lib/validation";
 
-export default async function ProductPage({ 
-  params 
-}: { 
-  params: Promise<{ id: string }> 
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
 }) {
-  
   const { id } = await params;
   const productId = parsePositiveIntId(id);
 
@@ -27,9 +26,6 @@ export default async function ProductPage({
     notFound();
   }
 
-  // --- THE FIX ---
-  // Create a version of the product that is safe for the Client Component
-  // We explicitly convert 'price' from Decimal to a standard Number
   const productForCart = {
     id: product.id,
     name: product.name,
@@ -40,69 +36,83 @@ export default async function ProductPage({
     popular: product.popular,
     inStock: product.inStock,
   };
-  // ----------------
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center p-6">
-      
-      <Link href="/" className="absolute top-8 left-8 flex items-center gap-2 text-gray-500 hover:text-black transition z-10">
-        <ArrowLeft size={20} /> Back to Menu
-      </Link>
+    <div className="min-h-screen bg-[#F6F1E8] py-12 md:py-20 px-5 md:px-10">
+      <div className="max-w-6xl mx-auto">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#635147] hover:text-[#231712] mb-10 transition-colors"
+        >
+          <ArrowLeft size={15} aria-hidden="true" /> Back to Menu
+        </Link>
 
-      <div className="max-w-5xl w-full grid md:grid-cols-2 gap-12 items-center relative">
-        
-        {/* Left: Image */}
-        <div className={`bg-white p-12 rounded-[3rem] shadow-xl relative group ${!product.inStock ? "opacity-80 grayscale" : ""}`}>
-           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-pink-100 rounded-full blur-3xl -z-10 opacity-70"></div>
-           {!product.inStock && (
-             <div className="absolute top-6 left-6 z-20">
-               <span className="bg-red-600 text-white text-xs font-black px-4 py-1.5 rounded-full shadow-lg uppercase tracking-wider">
-                 Sold Out
-               </span>
-             </div>
-           )}
-           <div className="relative aspect-square w-full">
-             <Image 
-               src={product.image} 
-               alt={product.name}
-               fill
-               priority
-               sizes="(max-width: 768px) 90vw, 45vw"
-               className="object-contain drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"
-             />
-           </div>
-        </div>
-
-        {/* Right: Details */}
-        <div className="space-y-8">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="text-pink-500 font-bold tracking-widest uppercase text-sm">{product.category}</span>
-              {!product.inStock && (
-                <span className="text-xs font-bold text-red-500 bg-red-50 px-2.5 py-0.5 rounded-full">
-                  Currently Unavailable
+        <div className="grid md:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Full-Bleed Editorial Photo */}
+          <div className="md:col-span-6 relative aspect-[4/5] w-full overflow-hidden bg-[#EDE4D6] border border-[#DFD3C3]">
+            {!product.inStock && (
+              <div className="absolute top-4 left-4 z-10">
+                <span className="bg-[#FFFDF9] text-[#231712] text-[10px] font-semibold uppercase tracking-[0.22em] px-3.5 py-1.5 border border-[#DFD3C3]">
+                  Sold Out Today
                 </span>
-              )}
+              </div>
+            )}
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              priority
+              sizes="(max-width: 768px) 92vw, 46vw"
+              className={`object-cover ${!product.inStock ? "grayscale opacity-80" : ""}`}
+            />
+          </div>
+
+          {/* Details */}
+          <div className="md:col-span-6 space-y-8 md:pt-4">
+            <div className="border-b border-[#DFD3C3] pb-6">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9A4A28]">
+                  {product.category}
+                </span>
+                {product.popular && product.inStock && (
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#231712] border border-[#DFD3C3] bg-[#FFFDF9] px-2.5 py-0.5">
+                    House Favorite
+                  </span>
+                )}
+              </div>
+              <h1 className="font-heading text-4xl md:text-5xl font-medium text-[#231712] tracking-tight leading-tight">
+                {product.name}
+              </h1>
+              <p className="text-2xl font-semibold text-[#231712] mt-4">
+                ${Number(product.price).toFixed(2)}
+              </p>
             </div>
-            <h1 className="text-5xl md:text-6xl font-heading font-bold text-gray-900 mt-2 mb-4 leading-tight">
-              {product.name}
-            </h1>
-            <p className="text-xl text-gray-500 leading-relaxed">
-              {product.description}
+
+            <p className="text-base text-[#635147] leading-relaxed">
+              {product.description ||
+                "Handmade in small batches before dawn using organic stone-milled flour and cultured butter."}
             </p>
-          </div>
 
-          <div className="text-4xl font-bold text-primary">
-            {/* Displaying the price safely */}
-            ${Number(product.price).toFixed(2)}
-          </div>
+            <div className="space-y-3 text-xs text-[#635147] border-y border-[#DFD3C3] py-5">
+              <div className="flex justify-between">
+                <span className="uppercase tracking-[0.18em]">Bake Schedule</span>
+                <span className="font-semibold text-[#231712]">Fresh Daily at 4:00 AM</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="uppercase tracking-[0.18em]">Pickup Window</span>
+                <span className="font-semibold text-[#231712]">8:00 AM – 6:30 PM</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="uppercase tracking-[0.18em]">Pre-Order Deposit</span>
+                <span className="font-semibold text-[#231712]">50% (${(Number(product.price) * 0.5).toFixed(2)})</span>
+              </div>
+            </div>
 
-          <div className="flex gap-4">
-             {/* Pass the CONVERTED product to the button */}
-             <AddToCartButton product={productForCart} />
+            <div className="flex">
+              <AddToCartButton product={productForCart} />
+            </div>
           </div>
         </div>
-
       </div>
     </div>
   );
