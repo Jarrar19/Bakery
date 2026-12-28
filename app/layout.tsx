@@ -5,6 +5,7 @@ import { CartProvider } from "./context/CartContext";
 import Navbar from "./components/Navbar";
 import CartSidebar from "./components/CartSidebar";
 import Footer from "./components/Footer";
+import FloatingMobileCart from "./components/FloatingMobileCart";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--font-fredoka" });
@@ -43,6 +44,7 @@ export default function RootLayout({
           <Navbar />
           <CartSidebar />
           <div className="flex-1">{children}</div>
+          <FloatingMobileCart />
           <Footer />
         </CartProvider>
       </body>

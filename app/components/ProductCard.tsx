@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Plus, Ban, Heart, Sparkles, Check } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useCart } from "../context/CartContext";
 import { useState } from "react";
 
@@ -27,6 +28,7 @@ export default function ProductCard({
   onToggleFavorite?: (id: number) => void;
 }) {
   const { addToCart } = useCart();
+  const shouldReduceMotion = useReducedMotion();
   const [internalFav, setInternalFav] = useState<boolean>(() => {
     if (initialIsFavorite !== undefined) return initialIsFavorite;
     if (typeof window !== "undefined") {
@@ -87,7 +89,7 @@ export default function ProductCard({
 
   return (
     <div
-      className={`relative group bg-white rounded-[2rem] p-4 transition-all duration-300 hover:-translate-y-1.5 border border-gray-100 hover:border-pink-200 shadow-sm hover:shadow-xl flex flex-col justify-between ${
+      className={`relative group bg-white/85 backdrop-blur-md rounded-[2rem] p-4 transition-all duration-300 hover:-translate-y-1.5 border border-white/90 hover:border-pink-200 shadow-lg shadow-pink-100/40 hover:shadow-xl hover:shadow-pink-200/50 flex flex-col justify-between ${
         isSoldOut ? "opacity-75 grayscale" : ""
       }`}
     >
@@ -104,8 +106,10 @@ export default function ProductCard({
           )}
 
           {/* FAVORITE BUTTON */}
-          <button
+          <motion.button
             type="button"
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.86 }}
+            transition={{ type: "spring", stiffness: 500, damping: 24 }}
             onClick={handleFavoriteClick}
             className="absolute top-2.5 right-2.5 z-20 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-sm flex items-center justify-center text-gray-500 hover:text-red-500 hover:scale-105 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={isFav ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`}
@@ -116,7 +120,7 @@ export default function ProductCard({
               aria-hidden="true"
               className={isFav ? "fill-red-500 text-red-500" : "text-gray-500"}
             />
-          </button>
+          </motion.button>
 
           {/* SOLD OUT OVERLAY */}
           {isSoldOut && (
@@ -169,8 +173,10 @@ export default function ProductCard({
           </span>
         </div>
 
-        <button
+        <motion.button
           type="button"
+          whileTap={shouldReduceMotion || isSoldOut ? undefined : { scale: 0.94 }}
+          transition={{ type: "spring", stiffness: 480, damping: 24 }}
           onClick={handleAddToCart}
           disabled={isSoldOut}
           className={`h-11 px-4 rounded-full flex items-center justify-center gap-1.5 font-bold text-xs transition-all shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
@@ -178,7 +184,7 @@ export default function ProductCard({
               ? "bg-gray-200 text-gray-500 cursor-not-allowed shadow-none"
               : justAdded
               ? "bg-green-600 text-white shadow-green-100 scale-105"
-              : "bg-black text-white hover:bg-primary hover:scale-105 active:scale-95 shadow-pink-100"
+              : "bg-black text-white hover:bg-primary hover:scale-105 shadow-pink-100"
           }`}
         >
           {isSoldOut ? (
@@ -194,7 +200,7 @@ export default function ProductCard({
               <Plus size={16} /> Add to Cart
             </>
           )}
-        </button>
+        </motion.button>
       </div>
     </div>
   );
