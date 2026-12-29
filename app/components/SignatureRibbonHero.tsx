@@ -497,7 +497,7 @@ export default function SignatureRibbonHero({
 
       {/* Editorial UI Overlay: stacked on mobile (zero overlap), layered on desktop */}
       <div
-        className="relative z-[7] flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pt-5 pb-5 md:py-10 flex flex-col justify-between gap-4 md:gap-0 transition-colors duration-500"
+        className="relative z-[7] flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pt-4 pb-5 md:py-10 flex flex-col justify-between gap-3 md:gap-0 transition-colors duration-500"
         style={{ color: activeSlide.ink }}
       >
         {/* Top-Right Composition Note (Desktop) */}
@@ -589,13 +589,13 @@ export default function SignatureRibbonHero({
                     backdropFilter: "blur(8px)",
                   }}
                 >
-                  <div className="relative w-[min(68vw,255px)] sm:w-[290px] md:w-[360px] lg:w-[400px] aspect-[4/3] sm:aspect-square md:aspect-[4/5] rounded-[20px] overflow-hidden bg-[#EDE4D6]">
+                  <div className="relative w-[min(86vw,340px)] sm:w-[360px] md:w-[360px] lg:w-[400px] aspect-square md:aspect-[4/5] rounded-[20px] overflow-hidden bg-[#EDE4D6]">
                     <Image
                       src={activeSlide.image}
                       alt={activeSlide.alt}
                       fill
                       priority={activeIndex === 0}
-                      sizes="(max-width: 640px) 70vw, (max-width: 1024px) 340px, 400px"
+                      sizes="(max-width: 640px) 86vw, (max-width: 1024px) 360px, 400px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     {/* Subtle bottom tag inside photo frame */}
@@ -616,7 +616,7 @@ export default function SignatureRibbonHero({
             {/* Soft grounded floor shadow */}
             <div
               aria-hidden="true"
-              className="mt-3 md:mt-5 h-3.5 md:h-5 w-[68%] rounded-full blur-xl opacity-40"
+              className="mt-2 md:mt-5 h-3.5 md:h-5 w-[68%] rounded-full blur-xl opacity-40"
               style={{
                 backgroundColor: activeSlide.dark ? "#16090B" : "#4A2F3A",
               }}
