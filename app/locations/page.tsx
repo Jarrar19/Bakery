@@ -1,144 +1,145 @@
 import Link from "next/link";
-import { ArrowLeft, MapPin, Clock, Phone, Sparkles, Navigation, Info } from "lucide-react";
+import { ArrowLeft, MapPin, Clock, Phone, ArrowRight } from "lucide-react";
 
 export default function LocationsPage() {
   const locations = [
     {
-      name: "SweetSpot Downtown Flagship",
+      name: "Downtown Flagship",
       address: "124 Pastry Boulevard, Downtown District",
       hours: "Mon – Sun: 7:00 AM – 7:00 PM",
       pickupWindow: "Pickups available from 8:00 AM to 6:30 PM",
       phone: "(555) 342-8901",
-      status: "Open Today",
+      tag: "Main Bakehouse",
       featured: true,
     },
     {
-      name: "SweetSpot Westside Bakery & Cafe",
+      name: "Westside Bakery & Café",
       address: "88 Artisan Alley, Westside",
       hours: "Tue – Sun: 8:00 AM – 6:00 PM",
       pickupWindow: "Pickups available from 9:00 AM to 5:30 PM",
       phone: "(555) 789-1234",
-      status: "Open Today",
+      tag: "Neighborhood Counter",
       featured: false,
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-gray-900 pb-20">
-      {/* Top Banner */}
-      <div className="max-w-5xl mx-auto px-6 pt-10 pb-4">
+    <div className="min-h-screen bg-[#F6F1E8] text-[#231712] pb-24">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-10 pb-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-black transition mb-8 bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#635147] hover:text-[#231712] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
         >
-          <ArrowLeft size={16} /> Back to Menu
+          <ArrowLeft size={15} aria-hidden="true" /> Back to Menu
         </Link>
       </div>
 
-      {/* Hero Header */}
-      <section className="max-w-4xl mx-auto px-6 text-center mb-16">
-        <span className="inline-block bg-pink-100 text-pink-600 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+      {/* Header */}
+      <section className="max-w-4xl mx-auto px-5 md:px-10 text-center mb-16">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#9A4A28] mb-4">
           Visit & Pick Up
-        </span>
-        <h1 className="text-4xl md:text-6xl font-heading font-black text-gray-900 mb-6 tracking-tight">
-          Bakery Locations & <span className="text-primary">Pickup Info</span>
+        </p>
+        <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-medium text-[#231712] mb-5 tracking-tight">
+          Bakehouse Locations
         </h1>
-        <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
-          Order online to lock in your fresh pastries. Choose your pickup time, pay the 50% deposit, and collect your treats fresh from the oven.
+        <p className="text-base md:text-lg text-[#635147] leading-relaxed max-w-2xl mx-auto">
+          Order online to lock in your daily pastries. Choose your pickup slot, reserve with a 50% deposit, and collect straight from our express counter.
         </p>
       </section>
 
       {/* Locations Grid */}
-      <section className="max-w-5xl mx-auto px-6 mb-16">
+      <section className="max-w-6xl mx-auto px-5 md:px-10 mb-20">
         <div className="grid md:grid-cols-2 gap-8">
-          {locations.map((loc, index) => (
-            <div
-              key={index}
-              className={`bg-white rounded-[2.5rem] p-8 shadow-sm border transition-all ${
-                loc.featured
-                  ? "border-pink-200 shadow-pink-100/50 shadow-md ring-2 ring-pink-400/20"
-                  : "border-gray-100"
+          {locations.map((loc) => (
+            <article
+              key={loc.name}
+              className={`bg-[#FFFDF9] p-8 md:p-10 border transition-colors ${
+                loc.featured ? "border-[#9A4A28]/70" : "border-[#DFD3C3]"
               }`}
             >
-              <div className="flex items-center justify-between mb-6">
-                <span className="inline-flex items-center gap-1.5 bg-green-50 text-green-700 text-xs font-bold px-3 py-1 rounded-full">
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                  {loc.status}
+              <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-[#EDE4D6]">
+                <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4B5A45]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4B5A45]" aria-hidden="true" />
+                  Open Today
                 </span>
-                {loc.featured && (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-pink-600 bg-pink-50 px-3 py-1 rounded-full">
-                    <Sparkles size={12} /> Main Kitchen
-                  </span>
-                )}
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A4A28]">
+                  {loc.tag}
+                </span>
               </div>
 
-              <h2 className="text-2xl font-heading font-bold text-gray-900 mb-4">{loc.name}</h2>
+              <h2 className="font-heading text-2xl md:text-3xl font-medium text-[#231712] mb-6">
+                {loc.name}
+              </h2>
 
-              <div className="space-y-4 text-sm text-gray-600 mb-8">
+              <div className="space-y-4 text-sm text-[#635147] mb-8">
                 <div className="flex items-start gap-3">
-                  <MapPin className="text-primary shrink-0 mt-0.5" size={18} />
+                  <MapPin className="text-[#9A4A28] shrink-0 mt-0.5" size={17} aria-hidden="true" />
                   <span>{loc.address}</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="text-primary shrink-0 mt-0.5" size={18} />
+                  <Clock className="text-[#9A4A28] shrink-0 mt-0.5" size={17} aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-gray-800">{loc.hours}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{loc.pickupWindow}</p>
+                    <p className="font-semibold text-[#231712]">{loc.hours}</p>
+                    <p className="text-xs text-[#635147] mt-0.5">{loc.pickupWindow}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="text-primary shrink-0" size={18} />
+                  <Phone className="text-[#9A4A28] shrink-0" size={17} aria-hidden="true" />
                   <span>{loc.phone}</span>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+              <div className="pt-5 border-t border-[#EDE4D6] flex flex-wrap items-center justify-between gap-4">
                 <Link
                   href="/"
-                  className="bg-black text-white text-sm font-bold px-6 py-3 rounded-full hover:bg-primary transition shadow-md inline-flex items-center gap-2"
+                  className="min-h-11 px-6 bg-[#231712] text-[#F6F1E8] hover:bg-[#9A4A28] text-[11px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
                 >
-                  <Navigation size={14} /> Pre-order Pickup
+                  Pre-Order Pickup <ArrowRight size={14} aria-hidden="true" />
                 </Link>
-                <span className="text-xs text-gray-400 font-medium">Free curbside parking</span>
+                <span className="text-xs text-[#635147]">Curbside parking available</span>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* Pickup FAQ Section */}
-      <section className="max-w-4xl mx-auto px-6">
-        <div className="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-pink-50 flex items-center justify-center text-primary">
-              <Info size={20} />
-            </div>
-            <h3 className="text-2xl font-heading font-bold text-gray-900">How Store Pickup Works</h3>
-          </div>
+      {/* Pickup Guide */}
+      <section className="max-w-4xl mx-auto px-5 md:px-10">
+        <div className="bg-[#FFFDF9] border border-[#DFD3C3] p-8 md:p-12">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9A4A28] mb-2">
+            Pickup Guide
+          </p>
+          <h3 className="font-heading text-2xl md:text-3xl font-medium text-[#231712] mb-8">
+            How Counter Pickup Works
+          </h3>
 
-          <div className="space-y-6 text-sm text-gray-600">
-            <div className="border-b border-gray-100 pb-4">
-              <h4 className="font-bold text-gray-800 text-base mb-1">1. Pre-order with 50% Deposit</h4>
-              <p>
-                Browse our menu, customize your order, and pay 50% online to reserve your fresh treats. The remaining balance is payable at pickup by card or cash.
+          <div className="divide-y divide-[#EDE4D6] text-sm text-[#635147]">
+            <div className="pb-6">
+              <h4 className="font-heading text-lg font-medium text-[#231712] mb-1.5">
+                01. Reserve with a 50% Deposit
+              </h4>
+              <p className="leading-relaxed">
+                Select your pastries online to lock in your daily batch. Pricing and availability are verified directly against our kitchen catalog.
               </p>
             </div>
-
-            <div className="border-b border-gray-100 pb-4">
-              <h4 className="font-bold text-gray-800 text-base mb-1">2. Select Your Date & Time</h4>
-              <p>
-                Choose the convenient pickup slot during checkout. We start preparing your batch right before your arrival window to guarantee peak freshness.
+            <div className="py-6">
+              <h4 className="font-heading text-lg font-medium text-[#231712] mb-1.5">
+                02. Choose Your Date & Window
+              </h4>
+              <p className="leading-relaxed">
+                Pick a convenient slot between 8:00 AM and 6:30 PM. Our bakers finish glazing and boxing right before your scheduled arrival.
               </p>
             </div>
-
-            <div>
-              <h4 className="font-bold text-gray-800 text-base mb-1">3. Track & Pick Up</h4>
-              <p>
-                Check the real-time status of your order on the{" "}
-                <Link href="/orders" className="text-primary font-bold hover:underline">
-                  My Orders
-                </Link>{" "}
-                page. When it says &quot;Ready&quot;, head to the express counter and grab your bakery box!
+            <div className="pt-6">
+              <h4 className="font-heading text-lg font-medium text-[#231712] mb-1.5">
+                03. Track Live & Scan Your QR Pass
+              </h4>
+              <p className="leading-relaxed">
+                Follow live status on{" "}
+                <Link href="/orders" className="text-[#9A4A28] font-semibold underline underline-offset-4 hover:text-[#231712]">
+                  Track Orders
+                </Link>
+                . Once marked Ready, present your scannable QR pass at the express counter.
               </p>
             </div>
           </div>

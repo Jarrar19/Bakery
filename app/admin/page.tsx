@@ -69,12 +69,12 @@ type AdminOrder = {
 };
 
 const PRESET_IMAGES = [
-  { label: "Pink Donut", path: "/donut-pink.png" },
-  { label: "Choco Glaze", path: "/donut-choco.png" },
-  { label: "Vanilla Cake", path: "/cake-vanilla.png" },
-  { label: "Lemon Cake", path: "/cake-lemon.png" },
-  { label: "Almond Croissant", path: "/croissant.png" },
-  { label: "Red Velvet Cupcake", path: "/cupcake-red.png" },
+  { label: "Berry Donut", path: "/images/donut-berry.jpg" },
+  { label: "Choco Glaze", path: "/images/donut-choco.jpg" },
+  { label: "Vanilla Slice", path: "/images/cake-vanilla.jpg" },
+  { label: "Lemon Drizzle", path: "/images/cake-lemon.jpg" },
+  { label: "Croissant", path: "/images/croissant.jpg" },
+  { label: "Cocoa Cupcake", path: "/images/cupcake-red.jpg" },
 ];
 
 export default function AdminPage() {
@@ -99,8 +99,8 @@ export default function AdminPage() {
     name: "",
     price: "",
     category: "Donut",
-    image: "/donut-pink.png",
-    description: "Handmade daily in small batches with premium organic ingredients.",
+    image: "/images/donut-berry.jpg",
+    description: "Handmade daily in small batches with heritage flour and cultured butter.",
     popular: false,
   });
 
@@ -418,8 +418,8 @@ export default function AdminPage() {
           name: "",
           price: "",
           category: "Donut",
-          image: "/donut-pink.png",
-          description: "Handmade daily in small batches with premium organic ingredients.",
+          image: "/images/donut-berry.jpg",
+          description: "Handmade daily in small batches with heritage flour and cultured butter.",
           popular: false,
         });
         showToast("success", `"${created.name}" added to the menu.`);
@@ -435,140 +435,144 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] p-6 md:p-12 font-sans text-gray-900">
+    <div className="min-h-screen bg-[#F6F1E8] px-5 md:px-10 py-10 md:py-14 font-sans text-[#231712]">
       <div className="max-w-6xl mx-auto">
         {/* Top Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5 mb-10 pb-6 border-b border-[#DFD3C3]">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold text-pink-600 uppercase tracking-widest bg-pink-50 px-3 py-1 rounded-full border border-pink-100 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-[10px] font-semibold text-[#9A4A28] uppercase tracking-[0.26em] flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4B5A45]" aria-hidden="true" />
                 Kitchen Command Center
               </span>
-              <span className="text-xs text-gray-400 font-bold">•</span>
-              <span className="text-xs text-gray-500 font-medium">Logged in as Administrator</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-heading font-black text-gray-900 flex items-center gap-2">
-              Store & Kitchen Management <Crown size={28} className="text-amber-500" aria-hidden="true" />
+            <h1 className="font-heading text-3xl md:text-5xl font-medium text-[#231712] flex items-center gap-3">
+              Store & Kitchen Management <Crown size={26} className="text-[#C89B54]" aria-hidden="true" />
             </h1>
           </div>
 
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2.5 flex-wrap">
             <Link
               href="/"
-              className="flex items-center gap-1.5 bg-white text-gray-700 px-4 py-2 rounded-full border border-gray-200 text-xs font-bold shadow-sm hover:border-black transition cursor-pointer"
+              className="min-h-10 inline-flex items-center gap-1.5 bg-[#FFFDF9] text-[#231712] px-4 border border-[#DFD3C3] text-[11px] font-semibold uppercase tracking-[0.16em] hover:border-[#231712] transition-colors cursor-pointer"
             >
-              <ArrowLeft size={14} /> Back to Storefront
+              <ArrowLeft size={13} aria-hidden="true" /> Storefront
             </Link>
             <button
+              type="button"
               onClick={() => {
                 fetchOrders();
                 fetchProducts();
               }}
-              className="flex items-center gap-1.5 bg-white text-gray-700 px-4 py-2 rounded-full border border-gray-200 text-xs font-bold shadow-sm hover:border-black transition cursor-pointer"
+              className="min-h-10 inline-flex items-center gap-1.5 bg-[#FFFDF9] text-[#231712] px-4 border border-[#DFD3C3] text-[11px] font-semibold uppercase tracking-[0.16em] hover:border-[#231712] transition-colors cursor-pointer"
             >
-              <RefreshCw size={14} /> Refresh Data
+              <RefreshCw size={13} aria-hidden="true" /> Refresh
             </button>
             <button
+              type="button"
               onClick={async () => {
                 await fetch("/api/admin/logout", { method: "POST" });
                 router.push("/admin/login");
                 router.refresh();
               }}
-              className="flex items-center gap-1.5 bg-gray-900 text-white px-4 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-red-600 transition cursor-pointer"
+              className="min-h-10 inline-flex items-center gap-1.5 bg-[#231712] text-[#F6F1E8] px-4 text-[11px] font-semibold uppercase tracking-[0.16em] hover:bg-red-700 transition-colors cursor-pointer"
             >
-              <LogOut size={14} /> Sign Out
+              <LogOut size={13} aria-hidden="true" /> Sign Out
             </button>
           </div>
         </div>
 
         {/* Analytics & Metrics Bar */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="bg-white p-5 rounded-[2rem] border border-gray-100 shadow-sm">
-            <div className="flex items-center justify-between text-gray-400 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Total Orders</span>
-              <ShoppingBag size={18} className="text-primary" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#DFD3C3] mb-10">
+          <div className="bg-[#FFFDF9] p-6 border-r border-b border-[#DFD3C3]">
+            <div className="flex items-center justify-between text-[#635147] mb-3">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">Total Orders</span>
+              <ShoppingBag size={16} className="text-[#9A4A28]" aria-hidden="true" />
             </div>
-            <p className="text-2xl font-heading font-black text-gray-900">
+            <p className="font-heading text-3xl font-medium text-[#231712]">
               {stats.totalOrdersCount}
             </p>
-            <span className="text-[10px] text-gray-400 font-medium">Recorded in system</span>
+            <span className="text-[11px] text-[#635147]">Recorded in system</span>
           </div>
 
-          <div className="bg-white p-5 rounded-[2rem] border border-gray-100 shadow-sm">
-            <div className="flex items-center justify-between text-gray-400 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Total Gross Sales</span>
-              <DollarSign size={18} className="text-green-600" />
+          <div className="bg-[#FFFDF9] p-6 border-r border-b border-[#DFD3C3]">
+            <div className="flex items-center justify-between text-[#635147] mb-3">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">Gross Sales</span>
+              <DollarSign size={16} className="text-[#4B5A45]" aria-hidden="true" />
             </div>
-            <p className="text-2xl font-heading font-black text-gray-900">
+            <p className="font-heading text-3xl font-medium text-[#231712]">
               ${stats.totalGrossRevenue.toFixed(2)}
             </p>
-            <span className="text-[10px] text-green-600 font-bold">100% estimated revenue</span>
+            <span className="text-[11px] text-[#4B5A45] font-medium">100% estimated value</span>
           </div>
 
-          <div className="bg-white p-5 rounded-[2rem] border border-gray-100 shadow-sm">
-            <div className="flex items-center justify-between text-gray-400 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Deposits Paid (50%)</span>
-              <TrendingUp size={18} className="text-primary" />
+          <div className="bg-[#FFFDF9] p-6 border-r border-b border-[#DFD3C3]">
+            <div className="flex items-center justify-between text-[#635147] mb-3">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">Deposits (50%)</span>
+              <TrendingUp size={16} className="text-[#9A4A28]" aria-hidden="true" />
             </div>
-            <p className="text-2xl font-heading font-black text-pink-600">
+            <p className="font-heading text-3xl font-medium text-[#9A4A28]">
               ${stats.depositsCollected.toFixed(2)}
             </p>
-            <span className="text-[10px] text-pink-600 font-bold">Collected online</span>
+            <span className="text-[11px] text-[#635147]">Pre-order advances</span>
           </div>
 
-          <div className="bg-white p-5 rounded-[2rem] border border-gray-100 shadow-sm">
-            <div className="flex items-center justify-between text-gray-400 mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider">Pending Pickups</span>
-              <Clock size={18} className="text-amber-500" />
+          <div className="bg-[#FFFDF9] p-6 border-r border-b border-[#DFD3C3]">
+            <div className="flex items-center justify-between text-[#635147] mb-3">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">Pending Pickups</span>
+              <Clock size={16} className="text-[#C89B54]" aria-hidden="true" />
             </div>
-            <p className="text-2xl font-heading font-black text-amber-600">
+            <p className="font-heading text-3xl font-medium text-[#231712]">
               {stats.pendingPickups}
             </p>
-            <span className="text-[10px] text-amber-600 font-bold">Active in kitchen</span>
+            <span className="text-[11px] text-[#635147]">Active in kitchen</span>
           </div>
         </div>
 
-        {/* Tab Switcher */}
-        <div className="flex gap-2 sm:gap-3 mb-8 overflow-x-auto pb-2" role="tablist" aria-label="Admin sections">
+        {/* Underline Tab Switcher */}
+        <div
+          className="flex gap-6 sm:gap-8 mb-8 overflow-x-auto border-b border-[#DFD3C3]"
+          role="tablist"
+          aria-label="Admin sections"
+        >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "orders"}
             onClick={() => setActiveTab("orders")}
-            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+            className={`py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
               activeTab === "orders"
-                ? "bg-black text-white shadow-md scale-105"
-                : "bg-white text-gray-700 border border-gray-200 hover:border-gray-400"
+                ? "border-[#9A4A28] text-[#231712]"
+                : "border-transparent text-[#635147] hover:text-[#231712]"
             }`}
           >
-            <Package size={16} aria-hidden="true" /> Kitchen Orders ({orders.length})
+            <Package size={15} aria-hidden="true" /> Kitchen Orders ({orders.length})
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "prep"}
             onClick={() => setActiveTab("prep")}
-            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+            className={`py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
               activeTab === "prep"
-                ? "bg-black text-white shadow-md scale-105"
-                : "bg-white text-gray-700 border border-gray-200 hover:border-gray-400"
+                ? "border-[#9A4A28] text-[#231712]"
+                : "border-transparent text-[#635147] hover:text-[#231712]"
             }`}
           >
-            <ChefHat size={16} aria-hidden="true" /> Baker&apos;s Prep List ({kitchenPrepList.length} items)
+            <ChefHat size={15} aria-hidden="true" /> Baker&apos;s Prep List ({kitchenPrepList.length})
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "menu"}
             onClick={() => setActiveTab("menu")}
-            className={`px-5 py-2.5 rounded-full font-bold transition text-xs sm:text-sm cursor-pointer whitespace-nowrap flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+            className={`py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] whitespace-nowrap flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
               activeTab === "menu"
-                ? "bg-black text-white shadow-md scale-105"
-                : "bg-white text-gray-700 border border-gray-200 hover:border-gray-400"
+                ? "border-[#9A4A28] text-[#231712]"
+                : "border-transparent text-[#635147] hover:text-[#231712]"
             }`}
           >
-            <Cookie size={16} aria-hidden="true" /> Menu & Stock Manager ({products.length})
+            <Cookie size={15} aria-hidden="true" /> Menu & Stock ({products.length})
           </button>
         </div>
 
@@ -807,12 +811,13 @@ export default function AdminPage() {
                     className="p-4 rounded-2xl bg-[#FDFBF7] border border-gray-100 flex items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-12 h-12 bg-white rounded-xl relative overflow-hidden flex-shrink-0 border border-gray-200">
+                      <div className="w-12 h-12 bg-[#EDE4D6] relative overflow-hidden flex-shrink-0 border border-[#DFD3C3]">
                         <Image
-                          src={item.image || "/donut-pink.png"}
+                          src={item.image || "/images/donut-berry.jpg"}
                           alt={item.name}
                           fill
-                          className="object-contain p-1"
+                          sizes="48px"
+                          className="object-cover"
                         />
                       </div>
                       <div className="min-w-0">
@@ -865,12 +870,13 @@ export default function AdminPage() {
                   }`}
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <div className="w-16 h-16 bg-gray-50 rounded-xl relative overflow-hidden flex-shrink-0 border border-gray-100">
+                    <div className="w-16 h-16 bg-[#EDE4D6] relative overflow-hidden flex-shrink-0 border border-[#DFD3C3]">
                       <Image
-                        src={p.image || "/donut-pink.png"}
+                        src={p.image || "/images/donut-berry.jpg"}
                         alt={p.name}
                         fill
-                        className="object-contain p-1"
+                        sizes="64px"
+                        className="object-cover"
                       />
                     </div>
                     <div className="min-w-0">
@@ -1194,8 +1200,8 @@ export default function AdminPage() {
                           : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
                       }`}
                     >
-                      <div className="relative w-8 h-8">
-                        <Image src={preset.path} alt={preset.label} fill className="object-contain" />
+                      <div className="relative w-full aspect-square bg-[#EDE4D6] overflow-hidden">
+                        <Image src={preset.path} alt={preset.label} fill sizes="96px" className="object-cover" />
                       </div>
                       <span className="truncate max-w-full text-[10px]">{preset.label}</span>
                     </button>

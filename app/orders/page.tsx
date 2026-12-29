@@ -15,7 +15,6 @@ import {
   CheckCheck,
   FileText,
   Package,
-  Cookie,
 } from "lucide-react";
 import Image from "next/image";
 import OrderQrCode from "@/app/components/OrderQrCode";
@@ -104,14 +103,12 @@ export default function MyOrdersPage() {
 
   useEffect(() => {
     let isMounted = true;
-
     fetchAndSync().then((updated) => {
       if (isMounted && updated && updated.length > 0) {
         setOrders(updated);
         localStorage.setItem("my_bakery_orders", JSON.stringify(updated));
       }
     });
-
     return () => {
       isMounted = false;
     };
@@ -138,7 +135,6 @@ export default function MyOrdersPage() {
     setIsSyncing(false);
   };
 
-  // Helper to parse order payload
   const parseOrderContent = (
     rawItems: unknown
   ): { items: OrderItem[]; notes?: string; balance?: number } => {
@@ -186,20 +182,22 @@ export default function MyOrdersPage() {
 
   if (orders.length === 0) {
     return (
-      <div className="min-h-screen bg-[#FDFBF7] flex flex-col items-center justify-center text-center p-6">
-        <div className="bg-white p-10 md:p-12 rounded-[2.5rem] shadow-sm border border-gray-100 max-w-md w-full">
-          <div className="w-14 h-14 rounded-2xl bg-pink-50 text-primary flex items-center justify-center mx-auto mb-4">
-            <Package size={28} aria-hidden="true" />
+      <div className="min-h-screen bg-[#F6F1E8] flex flex-col items-center justify-center text-center p-6">
+        <div className="bg-[#FFFDF9] p-10 md:p-12 border border-[#DFD3C3] max-w-md w-full">
+          <div className="w-14 h-14 border border-[#DFD3C3] bg-[#F6F1E8] text-[#9A4A28] flex items-center justify-center mx-auto mb-5">
+            <Package size={24} aria-hidden="true" />
           </div>
-          <h1 className="text-3xl font-heading font-black text-gray-900 mb-3">No Past Orders</h1>
-          <p className="text-gray-600 mb-8 text-sm leading-relaxed">
-            You haven&apos;t placed any orders yet. Treat yourself to our daily handmade pastries!
+          <h1 className="font-heading text-3xl font-medium text-[#231712] mb-3">
+            No Past Orders
+          </h1>
+          <p className="text-[#635147] mb-8 text-sm leading-relaxed">
+            You have not placed any pre-orders yet. Reserve fresh pastries from today&apos;s bake.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 bg-primary text-white px-8 py-3.5 rounded-full font-bold shadow-md hover:bg-pink-600 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="min-h-12 px-8 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
           >
-            <Cookie size={16} aria-hidden="true" /> Start Ordering
+            Browse Menu
           </Link>
         </div>
       </div>
@@ -207,27 +205,30 @@ export default function MyOrdersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] p-6 md:p-12">
+    <div className="min-h-screen bg-[#F6F1E8] px-5 md:px-10 py-12 md:py-16">
       <div className="max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-10 pb-6 border-b border-[#DFD3C3]">
+          <div>
             <Link
               href="/"
-              className="p-2.5 bg-white rounded-full shadow-sm hover:scale-105 transition border border-gray-100 cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#635147] hover:text-[#231712] mb-4 transition-colors"
             >
-              <ArrowLeft size={18} />
+              <ArrowLeft size={14} aria-hidden="true" /> Back to Menu
             </Link>
-            <div>
-              <span className="text-xs font-bold text-pink-600 uppercase tracking-widest">Live Order Tracker</span>
-              <h1 className="text-3xl font-heading font-black text-gray-900">My Orders & Pickup Passes</h1>
-            </div>
+            <p className="text-[11px] font-semibold text-[#9A4A28] uppercase tracking-[0.26em]">
+              Live Order Tracker
+            </p>
+            <h1 className="font-heading text-3xl md:text-5xl font-medium text-[#231712] mt-1">
+              Orders & Pickup Passes
+            </h1>
           </div>
 
           <button
+            type="button"
             onClick={handleManualRefresh}
-            className="text-xs sm:text-sm flex items-center gap-2 text-primary font-bold bg-pink-50 px-4 py-2.5 rounded-full hover:bg-pink-100 transition border border-pink-100 cursor-pointer"
+            className="min-h-11 px-5 text-xs font-semibold uppercase tracking-[0.16em] inline-flex items-center gap-2 border border-[#DFD3C3] bg-[#FFFDF9] text-[#231712] hover:border-[#9A4A28] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
           >
-            <RefreshCw size={14} className={isSyncing ? "animate-spin" : ""} />
+            <RefreshCw size={14} className={isSyncing ? "animate-spin" : ""} aria-hidden="true" />
             {isSyncing ? "Syncing..." : "Refresh Status"}
           </button>
         </div>
@@ -250,39 +251,38 @@ export default function MyOrdersPage() {
               balance !== undefined ? balance : Number(order.total);
 
             return (
-              <div
+              <article
                 key={order.id}
-                className="bg-white p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-gray-100 hover:shadow-md transition"
+                className="bg-[#FFFDF9] p-6 md:p-8 border border-[#DFD3C3]"
               >
-                {/* Header */}
-                <div className="flex flex-wrap justify-between items-start mb-6 border-b border-gray-100 pb-4 gap-4">
+                <div className="flex flex-wrap justify-between items-start mb-6 border-b border-[#EDE4D6] pb-5 gap-4">
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="font-heading font-black text-xl text-gray-900">Order #{order.id}</span>
-                      <span className="text-xs text-gray-400 font-medium">({displayDateString})</span>
+                    <div className="flex items-baseline gap-3 mb-1">
+                      <span className="font-heading text-2xl font-medium text-[#231712]">
+                        Order #{order.id}
+                      </span>
+                      <span className="text-xs text-[#635147]">{displayDateString}</span>
                     </div>
-                    <p className="text-xs text-gray-500">
-                      Customer: <span className="font-bold text-gray-700">{order.customer || "Guest"}</span>
+                    <p className="text-xs text-[#635147]">
+                      Guest: <span className="font-semibold text-[#231712]">{order.customer || "Guest"}</span>
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={() => setSelectedOrderPass(order)}
-                      className="inline-flex items-center gap-1.5 bg-black text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-primary transition shadow-sm cursor-pointer"
-                    >
-                      <QrCode size={14} /> View Pickup Pass
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedOrderPass(order)}
+                    className="min-h-11 px-5 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] text-[11px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
+                  >
+                    <QrCode size={15} aria-hidden="true" /> View Pickup Pass
+                  </button>
                 </div>
 
-                {/* 4-Stage Visual Progress Timeline */}
-                <div className="my-6 px-2">
+                {/* 4-Stage Progress Timeline */}
+                <div className="my-8 px-2">
                   <div className="relative flex items-center justify-between">
-                    {/* Line connecting stages */}
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1.5 bg-gray-100 rounded-full z-0">
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-[#EDE4D6] z-0">
                       <div
-                        className="h-full bg-primary rounded-full transition-all duration-700"
+                        className="h-full bg-[#9A4A28] transition-all duration-700"
                         style={{
                           width:
                             stage === 4 ? "100%" : stage === 3 ? "66%" : stage === 2 ? "33%" : "0%",
@@ -290,116 +290,100 @@ export default function MyOrdersPage() {
                       />
                     </div>
 
-                    {/* Stage 1: Received */}
-                    <div className="relative z-10 flex flex-col items-center">
-                      <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shadow-sm transition ${
-                          stage >= 1 ? "bg-primary text-white" : "bg-gray-100 text-gray-400"
-                        }`}
-                      >
-                        <Sparkles size={16} />
-                      </div>
-                      <span className="text-[11px] font-bold text-gray-700 mt-2">Received</span>
-                    </div>
-
-                    {/* Stage 2: Baking */}
-                    <div className="relative z-10 flex flex-col items-center">
-                      <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shadow-sm transition ${
-                          stage >= 2 ? "bg-primary text-white animate-pulse" : "bg-gray-100 text-gray-400"
-                        }`}
-                      >
-                        <Flame size={16} />
-                      </div>
-                      <span className="text-[11px] font-bold text-gray-700 mt-2">Baking</span>
-                    </div>
-
-                    {/* Stage 3: Ready */}
-                    <div className="relative z-10 flex flex-col items-center">
-                      <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shadow-sm transition ${
-                          stage >= 3 ? "bg-blue-600 text-white ring-4 ring-blue-100" : "bg-gray-100 text-gray-400"
-                        }`}
-                      >
-                        <PackageCheck size={16} />
-                      </div>
-                      <span className="text-[11px] font-bold text-blue-700 mt-2">Ready for Pickup</span>
-                    </div>
-
-                    {/* Stage 4: Picked Up */}
-                    <div className="relative z-10 flex flex-col items-center">
-                      <div
-                        className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shadow-sm transition ${
-                          stage === 4 ? "bg-green-600 text-white ring-4 ring-green-100" : "bg-gray-100 text-gray-400"
-                        }`}
-                      >
-                        <CheckCheck size={16} />
-                      </div>
-                      <span className="text-[11px] font-bold text-gray-700 mt-2">Collected</span>
-                    </div>
+                    {[
+                      { step: 1, label: "Received", Icon: Sparkles },
+                      { step: 2, label: "Baking", Icon: Flame },
+                      { step: 3, label: "Ready", Icon: PackageCheck },
+                      { step: 4, label: "Collected", Icon: CheckCheck },
+                    ].map(({ step, label, Icon }) => {
+                      const active = stage >= step;
+                      return (
+                        <div key={step} className="relative z-10 flex flex-col items-center">
+                          <div
+                            className={`w-10 h-10 flex items-center justify-center border transition-colors ${
+                              active
+                                ? step === 4
+                                  ? "bg-[#4B5A45] border-[#4B5A45] text-[#FFFDF9]"
+                                  : "bg-[#231712] border-[#231712] text-[#F6F1E8]"
+                                : "bg-[#FFFDF9] border-[#DFD3C3] text-[#635147]"
+                            }`}
+                          >
+                            <Icon size={16} aria-hidden="true" />
+                          </div>
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#231712] mt-2">
+                            {label}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Pickup Window and Notes */}
-                <div className="grid sm:grid-cols-2 gap-3 mb-6">
-                  <div className="bg-pink-50/60 p-3.5 rounded-2xl flex items-center gap-3 text-pink-900 text-xs border border-pink-100/60">
-                    <Clock size={16} className="text-primary shrink-0" />
+                <div className="grid sm:grid-cols-2 gap-4 mb-6">
+                  <div className="bg-[#F6F1E8] p-4 border border-[#DFD3C3] flex items-center gap-3 text-xs">
+                    <Clock size={16} className="text-[#9A4A28] shrink-0" aria-hidden="true" />
                     <div>
-                      <span className="font-bold block">Scheduled Pickup</span>
-                      <span>{displayDate}</span>
+                      <span className="uppercase tracking-[0.16em] text-[#635147] block">
+                        Scheduled Pickup
+                      </span>
+                      <span className="font-semibold text-[#231712]">{displayDate}</span>
                     </div>
                   </div>
 
-                  <div className="bg-gray-50 p-3.5 rounded-2xl flex items-center justify-between text-xs border border-gray-100">
+                  <div className="bg-[#F6F1E8] p-4 border border-[#DFD3C3] flex items-center justify-between text-xs">
                     <div>
-                      <span className="text-gray-400 font-bold block">50% Deposit Paid</span>
-                      <span className="font-bold text-green-600">${Number(order.total).toFixed(2)}</span>
+                      <span className="uppercase tracking-[0.14em] text-[#635147] block">Deposit</span>
+                      <span className="font-semibold text-[#4B5A45]">${Number(order.total).toFixed(2)}</span>
                     </div>
                     <div className="text-right">
-                      <span className="text-gray-400 font-bold block">Remaining at Counter</span>
-                      <span className="font-bold text-pink-600">${Number(calculatedRemaining).toFixed(2)}</span>
+                      <span className="uppercase tracking-[0.14em] text-[#635147] block">Balance Due</span>
+                      <span className="font-semibold text-[#9A4A28]">
+                        ${Number(calculatedRemaining).toFixed(2)}
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {notes && (
-                  <div className="bg-amber-50/70 border border-amber-200/60 p-3 rounded-xl mb-4 text-xs text-amber-900 flex items-start gap-2">
-                    <FileText size={14} className="text-amber-600 shrink-0 mt-0.5" />
+                  <div className="bg-[#EDE4D6]/60 border border-[#DFD3C3] p-3.5 mb-5 text-xs text-[#231712] flex items-start gap-2">
+                    <FileText size={14} className="text-[#9A4A28] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <span className="font-bold">Custom Cake Lettering / Instructions: </span>
+                      <span className="font-semibold uppercase tracking-[0.12em]">Instructions: </span>
                       <span className="italic">&ldquo;{notes}&rdquo;</span>
                     </div>
                   </div>
                 )}
 
-                {/* Items List */}
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {orderItems.map((item: OrderItem, index: number) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between bg-gray-50/60 p-2.5 rounded-xl border border-gray-100"
+                      className="flex items-center justify-between bg-[#F6F1E8]/60 p-3 border border-[#EDE4D6]"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 bg-white rounded-lg relative overflow-hidden flex-shrink-0 border border-gray-100">
+                        <div className="w-12 h-14 bg-[#EDE4D6] relative overflow-hidden shrink-0">
                           <Image
-                            src={item.image || "/donut-pink.png"}
+                            src={item.image || "/images/donut-berry.jpg"}
                             alt={item.name || "Pastry"}
                             fill
-                            className="object-contain p-0.5"
+                            sizes="48px"
+                            className="object-cover"
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-bold text-xs text-gray-900 truncate">{item.name}</p>
-                          <p className="text-[10px] text-gray-400">Qty: {item.quantity}</p>
+                          <p className="font-heading text-sm font-medium text-[#231712] truncate">
+                            {item.name}
+                          </p>
+                          <p className="text-xs text-[#635147]">Qty: {item.quantity}</p>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-gray-800">
+                      <span className="text-sm font-semibold text-[#231712]">
                         ${(Number(item.price || 0) * (item.quantity || 1)).toFixed(2)}
                       </span>
                     </div>
                   ))}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
@@ -408,39 +392,37 @@ export default function MyOrdersPage() {
       {/* DIGITAL PICKUP PASS MODAL */}
       {selectedOrderPass && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 bg-[#1A100C]/65 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           onClick={() => setSelectedOrderPass(null)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="pickup-pass-title"
-            className="bg-white rounded-[2.5rem] p-6 md:p-8 max-w-sm w-full shadow-2xl border border-gray-100 relative text-center"
+            className="bg-[#FFFDF9] border border-[#DFD3C3] p-7 md:p-9 max-w-sm w-full shadow-2xl relative text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               aria-label="Close pickup pass"
               onClick={() => setSelectedOrderPass(null)}
-              className="absolute top-5 right-5 p-2 rounded-full text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="absolute top-4 right-4 w-10 h-10 text-[#635147] hover:text-[#231712] hover:bg-[#EDE4D6] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
             >
               <X size={20} aria-hidden="true" />
             </button>
 
-            <span className="inline-block bg-pink-100 text-pink-700 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9A4A28] mb-2">
               Store Pickup Pass
-            </span>
-
-            <h2 id="pickup-pass-title" className="text-2xl font-heading font-black text-gray-900">
+            </p>
+            <h2 id="pickup-pass-title" className="font-heading text-3xl font-medium text-[#231712]">
               Order #{selectedOrderPass.id}
             </h2>
-            <p className="text-xs text-gray-500 mb-6">
-              Present this pass at the SweetSpot pickup window
+            <p className="text-xs text-[#635147] mt-1 mb-6">
+              Present this pass at the SweetSpot express counter
             </p>
 
-            {/* Scannable QR Code Card */}
-            <div className="bg-gray-50 p-6 rounded-3xl border border-gray-200 inline-block mb-6 shadow-inner">
-              <div className="w-44 h-44 bg-white p-2 rounded-2xl mx-auto flex items-center justify-center border border-gray-200 shadow-sm relative">
+            <div className="bg-[#F6F1E8] p-5 border border-[#DFD3C3] inline-block mb-6">
+              <div className="w-44 h-44 bg-[#FFFDF9] p-2 flex items-center justify-center border border-[#EDE4D6]">
                 <OrderQrCode
                   size={160}
                   value={JSON.stringify({
@@ -451,37 +433,37 @@ export default function MyOrdersPage() {
                   alt={`Pickup QR code for Order #${selectedOrderPass.id}`}
                 />
               </div>
-              <p className="text-[10px] font-mono font-bold text-gray-400 mt-2 tracking-widest uppercase">
+              <p className="text-[10px] font-mono font-semibold text-[#635147] mt-2.5 tracking-widest uppercase">
                 ID: SP-{selectedOrderPass.id}-
                 {(selectedOrderPass.pickupToken || "PASS").slice(0, 8).toUpperCase()}
               </p>
             </div>
 
-            {/* Pass Summary Details */}
-            <div className="bg-[#FAFAFA] p-4 rounded-2xl text-left text-xs space-y-2 border border-gray-100 mb-6">
-              <div className="flex justify-between text-gray-500">
-                <span>Customer</span>
-                <span className="font-bold text-gray-800">{selectedOrderPass.customer || "Guest"}</span>
+            <div className="bg-[#F6F1E8] p-4 text-left text-xs space-y-2 border border-[#DFD3C3] mb-6">
+              <div className="flex justify-between text-[#635147]">
+                <span>Guest</span>
+                <span className="font-semibold text-[#231712]">{selectedOrderPass.customer || "Guest"}</span>
               </div>
-              <div className="flex justify-between text-gray-500">
+              <div className="flex justify-between text-[#635147]">
                 <span>Pickup Slot</span>
-                <span className="font-bold text-gray-800">{selectedOrderPass.pickupTime}</span>
+                <span className="font-semibold text-[#231712]">{selectedOrderPass.pickupTime}</span>
               </div>
-              <div className="flex justify-between text-gray-500">
-                <span>50% Deposit Paid</span>
-                <span className="font-bold text-green-600">${Number(selectedOrderPass.total).toFixed(2)}</span>
+              <div className="flex justify-between text-[#635147]">
+                <span>50% Deposit</span>
+                <span className="font-semibold text-[#4B5A45]">${Number(selectedOrderPass.total).toFixed(2)}</span>
               </div>
-              <div className="flex justify-between pt-1 border-t border-gray-200 text-pink-600 font-bold">
+              <div className="flex justify-between pt-2 border-t border-[#DFD3C3] text-[#9A4A28] font-semibold">
                 <span>Balance Due at Counter</span>
                 <span>${Number(selectedOrderPass.total).toFixed(2)}</span>
               </div>
             </div>
 
             <button
+              type="button"
               onClick={() => window.print()}
-              className="w-full bg-black text-white py-3 rounded-full font-bold text-xs hover:bg-gray-800 transition flex items-center justify-center gap-2 cursor-pointer shadow-md"
+              className="w-full min-h-12 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] text-xs font-semibold uppercase tracking-[0.2em] transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Printer size={14} /> Print Receipt / Pass
+              <Printer size={15} aria-hidden="true" /> Print Receipt / Pass
             </button>
           </div>
         </div>

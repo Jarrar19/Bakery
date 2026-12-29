@@ -50,10 +50,8 @@ export default function CheckoutPage() {
     notes?: string;
   } | null>(null);
 
-  // Today in YYYY-MM-DD format for min date
   const today = new Date().toISOString().split("T")[0];
 
-  // Math Logic
   const subtotal = items.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
   const payNowTotal = subtotal * 0.5;
   const payLaterTotal = subtotal - payNowTotal;
@@ -69,7 +67,6 @@ export default function CheckoutPage() {
     const min = parseInt(minStr, 10);
     const totalMinutes = hour * 60 + min;
 
-    // 08:00 (480) to 18:30 (1110)
     if (totalMinutes < 480 || totalMinutes > 1110) {
       setTimeError("Pickup hours are between 8:00 AM and 6:30 PM.");
     } else {
@@ -91,7 +88,6 @@ export default function CheckoutPage() {
     const customerFullName = `${firstName} ${lastName}`.trim() || "Guest Customer";
     const formattedPickup = `${pickupDate} at ${pickupTime}`;
 
-    // Send line item IDs + quantities; server computes authoritative prices & checks stock
     const orderData = {
       customerName: customerFullName,
       customerEmail: email.trim(),
@@ -115,7 +111,6 @@ export default function CheckoutPage() {
         const savedOrder = await response.json();
         const serverDeposit = Number(savedOrder.total);
 
-        // Save to local storage for "My Orders" history (including pickupToken for status sync)
         try {
           const existingOrders = JSON.parse(localStorage.getItem("my_bakery_orders") || "[]");
           localStorage.setItem("my_bakery_orders", JSON.stringify([savedOrder, ...existingOrders]));
@@ -123,7 +118,6 @@ export default function CheckoutPage() {
           console.error("Failed to save local order", err);
         }
 
-        // Save confirmation data
         setSuccessData({
           orderId: savedOrder.id,
           pickupToken: savedOrder.pickupToken,
@@ -151,23 +145,25 @@ export default function CheckoutPage() {
 
   if (isSuccess && successData) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FDFBF7] text-center p-6 py-16">
-        <div className="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-xl max-w-lg w-full border border-gray-100 animate-in fade-in zoom-in duration-500">
-          <div className="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
-            <CheckCircle className="w-10 h-10" />
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F6F1E8] text-center px-5 py-16">
+        <div className="bg-[#FFFDF9] p-8 md:p-12 max-w-lg w-full border border-[#DFD3C3]">
+          <div className="w-14 h-14 bg-[#4B5A45]/10 text-[#4B5A45] border border-[#4B5A45]/20 flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-7 h-7" aria-hidden="true" />
           </div>
 
-          <span className="text-xs font-bold text-pink-600 uppercase tracking-widest">Order Confirmed</span>
-          <h1 className="text-3xl font-heading font-black text-gray-900 mt-1 mb-2">
-            Order #{successData.orderId} Placed!
+          <p className="text-[11px] font-semibold text-[#9A4A28] uppercase tracking-[0.26em]">
+            Order Confirmed
+          </p>
+          <h1 className="font-heading text-3xl md:text-4xl font-medium text-[#231712] mt-2 mb-2">
+            Order #{successData.orderId} Reserved
           </h1>
-          <p className="text-gray-500 mb-5 text-sm">
-            Thank you, <span className="font-bold text-gray-800">{successData.customer}</span>! We are preparing your fresh pastries.
+          <p className="text-[#635147] mb-6 text-sm">
+            Thank you, <span className="font-semibold text-[#231712]">{successData.customer}</span>. Our bakehouse has received your pre-order.
           </p>
 
-          <div className="bg-gray-50 p-4 rounded-2xl border border-gray-100 inline-block mb-5">
+          <div className="bg-[#F6F1E8] p-5 border border-[#DFD3C3] inline-block mb-6">
             <OrderQrCode
-              size={132}
+              size={140}
               value={JSON.stringify({
                 orderId: successData.orderId,
                 token: successData.pickupToken || null,
@@ -175,34 +171,38 @@ export default function CheckoutPage() {
               })}
               alt={`Pickup QR code for Order #${successData.orderId}`}
             />
-            <p className="text-[10px] font-mono font-bold text-gray-400 mt-2 tracking-widest uppercase">
+            <p className="text-[10px] font-mono font-semibold text-[#635147] mt-2.5 tracking-widest uppercase">
               PASS: SP-{successData.orderId}-
               {(successData.pickupToken || "PASS").slice(0, 8).toUpperCase()}
             </p>
           </div>
 
-          <div className="bg-gray-50 p-5 rounded-2xl text-left space-y-3 mb-6 border border-gray-100 text-sm">
-            <div className="flex justify-between items-center text-gray-600">
-              <span className="flex items-center gap-1.5 font-medium">
-                <Clock size={16} className="text-primary" /> Scheduled Pickup
+          <div className="bg-[#F6F1E8] p-5 text-left space-y-3 mb-7 border border-[#DFD3C3] text-sm">
+            <div className="flex justify-between items-center text-[#635147]">
+              <span className="flex items-center gap-1.5">
+                <Clock size={15} className="text-[#9A4A28]" aria-hidden="true" /> Scheduled Pickup
               </span>
-              <span className="font-bold text-gray-900">
+              <span className="font-semibold text-[#231712]">
                 {successData.date} at {successData.time}
               </span>
             </div>
-            <div className="flex justify-between items-center text-gray-600">
-              <span>50% Deposit Paid</span>
-              <span className="font-bold text-green-600">${successData.deposit.toFixed(2)}</span>
+            <div className="flex justify-between items-center text-[#635147]">
+              <span>50% Advance Deposit</span>
+              <span className="font-semibold text-[#4B5A45]">${successData.deposit.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between items-center pt-2 border-t border-gray-200 font-bold text-pink-600">
-              <span>Balance Due at Store Pickup</span>
-              <span>${successData.balance.toFixed(2)}</span>
+            <div className="flex justify-between items-center pt-3 border-t border-[#DFD3C3] font-semibold text-[#231712]">
+              <span>Balance Due at Pickup</span>
+              <span className="text-[#9A4A28]">${successData.balance.toFixed(2)}</span>
             </div>
 
             {successData.notes && (
-              <div className="pt-2 border-t border-gray-200 text-xs text-gray-500">
-                <span className="font-bold text-gray-700 block mb-0.5">Special Instructions:</span>
-                <p className="italic bg-white p-2 rounded-lg border border-gray-100">&ldquo;{successData.notes}&rdquo;</p>
+              <div className="pt-3 border-t border-[#DFD3C3] text-xs text-[#635147]">
+                <span className="font-semibold uppercase tracking-[0.16em] text-[#231712] block mb-1">
+                  Special Instructions
+                </span>
+                <p className="italic bg-[#FFFDF9] p-2.5 border border-[#EDE4D6]">
+                  &ldquo;{successData.notes}&rdquo;
+                </p>
               </div>
             )}
           </div>
@@ -210,13 +210,13 @@ export default function CheckoutPage() {
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
               href="/orders"
-              className="flex-1 bg-primary text-white py-3.5 px-6 rounded-full font-bold shadow-md hover:bg-pink-600 transition inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="flex-1 min-h-12 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] px-6 text-xs font-semibold uppercase tracking-[0.18em] transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
             >
-              <Package size={16} aria-hidden="true" /> Track Order & View Pass
+              <Package size={15} aria-hidden="true" /> Track Order
             </Link>
             <Link
               href="/"
-              className="flex-1 bg-gray-100 text-gray-700 py-3.5 px-6 rounded-full font-bold hover:bg-gray-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="flex-1 min-h-12 border border-[#DFD3C3] bg-[#FFFDF9] text-[#231712] hover:border-[#231712] px-6 text-xs font-semibold uppercase tracking-[0.18em] transition-colors inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
             >
               Back to Menu
             </Link>
@@ -228,18 +228,22 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FDFBF7] p-6">
-        <div className="text-center bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 max-w-md w-full">
-          <div className="w-14 h-14 rounded-2xl bg-pink-50 text-primary flex items-center justify-center mx-auto mb-4">
-            <ShoppingBag size={28} aria-hidden="true" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F6F1E8] p-6">
+        <div className="text-center bg-[#FFFDF9] p-10 md:p-12 border border-[#DFD3C3] max-w-md w-full">
+          <div className="w-14 h-14 border border-[#DFD3C3] bg-[#F6F1E8] text-[#9A4A28] flex items-center justify-center mx-auto mb-5">
+            <ShoppingBag size={24} aria-hidden="true" />
           </div>
-          <h1 className="text-2xl font-heading font-bold text-gray-900 mb-2">Your cart is empty</h1>
-          <p className="text-gray-600 text-sm mb-6">Select your favorite treats to proceed with checkout.</p>
+          <h1 className="font-heading text-3xl font-medium text-[#231712] mb-2">
+            Your bag is empty
+          </h1>
+          <p className="text-[#635147] text-sm mb-7">
+            Select your favorite pastries from today&apos;s bake to proceed with checkout.
+          </p>
           <Link
             href="/"
-            className="inline-block bg-primary text-white px-8 py-3 rounded-full font-bold hover:bg-pink-600 transition shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="min-h-12 px-8 bg-[#231712] text-[#F6F1E8] hover:bg-[#9A4A28] text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
           >
-            Explore Bakery Menu
+            Explore Bakehouse Menu
           </Link>
         </div>
       </div>
@@ -247,31 +251,39 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] p-6 md:p-12">
+    <div className="min-h-screen bg-[#F6F1E8] px-5 md:px-10 py-12 md:py-16">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-start">
-        {/* LEFT: FORM (7 cols) */}
+        {/* LEFT: FORM */}
         <div className="lg:col-span-7">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 mb-6 hover:text-black transition bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#635147] mb-8 hover:text-[#231712] transition-colors"
           >
-            <ArrowLeft size={16} /> Back to Menu
+            <ArrowLeft size={15} aria-hidden="true" /> Back to Menu
           </Link>
 
-          <h1 className="text-3xl md:text-4xl font-heading font-black text-gray-900 mb-2">
-            Secure Pre-order Checkout
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9A4A28] mb-2">
+            Timed Counter Pickup
+          </p>
+          <h1 className="font-heading text-3xl md:text-5xl font-medium text-[#231712] mb-3 tracking-tight">
+            Pre-Order Checkout
           </h1>
-          <p className="text-gray-500 text-sm mb-8">
-            Reserve your baked goods with a 50% deposit. Pay the balance upon collection.
+          <p className="text-[#635147] text-sm mb-8">
+            Reserve today&apos;s baked goods with a 50% deposit. Prices and availability are verified directly on the server.
           </p>
 
-          <form onSubmit={handleCheckout} className="space-y-6 bg-white p-8 md:p-10 rounded-[2.5rem] shadow-sm border border-gray-100">
+          <form
+            onSubmit={handleCheckout}
+            className="space-y-8 bg-[#FFFDF9] p-7 md:p-10 border border-[#DFD3C3]"
+          >
             {/* 1. Customer Details */}
             <div className="space-y-4">
-              <h3 className="font-heading font-bold text-lg text-gray-900">1. Customer Contact Details</h3>
-              <div className="grid grid-cols-2 gap-4">
+              <h2 className="font-heading text-xl font-medium text-[#231712]">
+                1. Contact Details
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] mb-1.5">
                     First Name
                   </label>
                   <input
@@ -280,11 +292,11 @@ export default function CheckoutPage() {
                     placeholder="Jane"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="w-full p-3.5 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:bg-white focus:border-pink-500 focus:outline-none transition"
+                    className="w-full p-3.5 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm text-[#231712] placeholder:text-[#635147]/70 focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] mb-1.5">
                     Last Name
                   </label>
                   <input
@@ -293,14 +305,14 @@ export default function CheckoutPage() {
                     placeholder="Doe"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    className="w-full p-3.5 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:bg-white focus:border-pink-500 focus:outline-none transition"
+                    className="w-full p-3.5 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm text-[#231712] placeholder:text-[#635147]/70 focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] mb-1.5">
                     Email Address
                   </label>
                   <input
@@ -309,38 +321,38 @@ export default function CheckoutPage() {
                     placeholder="jane.doe@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full p-3.5 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:bg-white focus:border-pink-500 focus:outline-none transition"
+                    className="w-full p-3.5 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm text-[#231712] placeholder:text-[#635147]/70 focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
-                    Phone (for pickup SMS)
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] mb-1.5">
+                    Phone (optional)
                   </label>
                   <input
                     type="tel"
                     placeholder="(555) 000-0000"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full p-3.5 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:bg-white focus:border-pink-500 focus:outline-none transition"
+                    className="w-full p-3.5 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm text-[#231712] placeholder:text-[#635147]/70 focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
                   />
                 </div>
               </div>
             </div>
 
-            {/* 2. Pickup Scheduler */}
-            <div className="space-y-4 pt-4 border-t border-gray-100">
-              <div className="flex justify-between items-center">
-                <h3 className="font-heading font-bold text-lg text-gray-900 flex items-center gap-2">
-                  <Clock size={18} className="text-primary" /> 2. Choose Pickup Slot
-                </h3>
-                <span className="text-[11px] font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">
+            {/* 2. Pickup Slot */}
+            <div className="space-y-4 pt-6 border-t border-[#EDE4D6]">
+              <div className="flex flex-wrap justify-between items-center gap-2">
+                <h2 className="font-heading text-xl font-medium text-[#231712] flex items-center gap-2">
+                  <Clock size={18} className="text-[#9A4A28]" aria-hidden="true" /> 2. Pickup Slot
+                </h2>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A4A28] bg-[#F6F1E8] border border-[#DFD3C3] px-2.5 py-1">
                   8:00 AM – 6:30 PM
                 </span>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] mb-1.5">
                     Pickup Date
                   </label>
                   <input
@@ -349,11 +361,11 @@ export default function CheckoutPage() {
                     min={today}
                     value={pickupDate}
                     onChange={(e) => setPickupDate(e.target.value)}
-                    className="w-full p-3.5 border border-gray-200 rounded-xl bg-gray-50 font-bold text-gray-800 focus:bg-white focus:border-pink-500 focus:outline-none transition"
+                    className="w-full p-3.5 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm font-semibold text-[#231712] focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] mb-1.5">
                     Pickup Time
                   </label>
                   <input
@@ -363,40 +375,40 @@ export default function CheckoutPage() {
                     max="18:30"
                     value={pickupTime}
                     onChange={(e) => validatePickupTime(e.target.value)}
-                    className="w-full p-3.5 border border-gray-200 rounded-xl bg-gray-50 font-bold text-gray-800 focus:bg-white focus:border-pink-500 focus:outline-none transition"
+                    className="w-full p-3.5 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm font-semibold text-[#231712] focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
                   />
                 </div>
               </div>
 
               {timeError && (
-                <p className="text-xs text-red-600 flex items-center gap-1 font-medium bg-red-50 p-2.5 rounded-xl">
-                  <AlertCircle size={14} /> {timeError}
+                <p className="text-xs text-red-700 flex items-center gap-1.5 font-medium bg-red-50 border border-red-200 p-3">
+                  <AlertCircle size={15} aria-hidden="true" /> {timeError}
                 </p>
               )}
             </div>
 
-            {/* 3. Special Instructions & Cake Lettering */}
-            <div className="space-y-2 pt-4 border-t border-gray-100">
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 flex items-center gap-1.5">
-                <FileText size={14} className="text-primary" /> 3. Special Instructions / Cake Lettering (Optional)
+            {/* 3. Notes */}
+            <div className="space-y-2 pt-6 border-t border-[#EDE4D6]">
+              <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] flex items-center gap-1.5">
+                <FileText size={14} className="text-[#9A4A28]" aria-hidden="true" /> 3. Special Instructions / Cake Lettering (Optional)
               </label>
               <textarea
                 rows={2}
-                placeholder="e.g., Happy 25th Birthday Sarah! / Please pack nut-free items separately."
+                placeholder="e.g., Happy Birthday message or nut-free separate box."
                 value={specialNotes}
                 onChange={(e) => setSpecialNotes(e.target.value)}
-                className="w-full p-3.5 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:bg-white focus:border-pink-500 focus:outline-none transition text-sm"
+                className="w-full p-3.5 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm text-[#231712] placeholder:text-[#635147]/70 focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
               />
             </div>
 
-            {/* 4. Payment Method Selection */}
-            <div className="space-y-4 pt-4 border-t border-gray-100">
+            {/* 4. Payment Option */}
+            <div className="space-y-4 pt-6 border-t border-[#EDE4D6]">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <h3 className="font-heading font-bold text-lg text-gray-900 flex items-center gap-2">
-                  <ShieldCheck size={18} className="text-primary" /> 4. Deposit & Payment Option
-                </h3>
-                <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">
-                  Online card checkout coming soon
+                <h2 className="font-heading text-xl font-medium text-[#231712] flex items-center gap-2">
+                  <ShieldCheck size={18} className="text-[#9A4A28]" aria-hidden="true" /> 4. Deposit & Payment Option
+                </h2>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#635147] border border-[#DFD3C3] bg-[#F6F1E8] px-2.5 py-1">
+                  Stripe online checkout coming soon
                 </span>
               </div>
 
@@ -404,40 +416,44 @@ export default function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("counter")}
-                  className={`p-3.5 rounded-2xl border flex items-center gap-3 text-left text-xs font-bold transition cursor-pointer ${
+                  className={`p-4 border flex items-center gap-3 text-left text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] ${
                     paymentMethod === "counter"
-                      ? "border-pink-500 bg-pink-50 text-pink-700 shadow-sm"
-                      : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
+                      ? "border-[#9A4A28] bg-[#F6F1E8] text-[#231712]"
+                      : "border-[#DFD3C3] bg-[#FFFDF9] text-[#635147] hover:border-[#231712]"
                   }`}
                 >
-                  <Store size={18} className="shrink-0" />
+                  <Store size={18} className="shrink-0 text-[#9A4A28]" aria-hidden="true" />
                   <div>
                     <div>Pay 50% Deposit at Counter</div>
-                    <div className="text-[10px] font-normal opacity-80">Confirm in-store before baking</div>
+                    <div className="text-[11px] font-normal text-[#635147] mt-0.5">
+                      Confirm in-store before baking
+                    </div>
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("pickup")}
-                  className={`p-3.5 rounded-2xl border flex items-center gap-3 text-left text-xs font-bold transition cursor-pointer ${
+                  className={`p-4 border flex items-center gap-3 text-left text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] ${
                     paymentMethod === "pickup"
-                      ? "border-pink-500 bg-pink-50 text-pink-700 shadow-sm"
-                      : "border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300"
+                      ? "border-[#9A4A28] bg-[#F6F1E8] text-[#231712]"
+                      : "border-[#DFD3C3] bg-[#FFFDF9] text-[#635147] hover:border-[#231712]"
                   }`}
                 >
-                  <Wallet size={18} className="shrink-0" />
+                  <Wallet size={18} className="shrink-0 text-[#9A4A28]" aria-hidden="true" />
                   <div>
                     <div>Reserve & Pay on Pickup</div>
-                    <div className="text-[10px] font-normal opacity-80">Card or cash at pickup window</div>
+                    <div className="text-[11px] font-normal text-[#635147] mt-0.5">
+                      Card or cash at pickup window
+                    </div>
                   </div>
                 </button>
               </div>
             </div>
 
             {checkoutError && (
-              <div className="p-3.5 rounded-2xl bg-red-50 border border-red-100 text-red-700 text-xs font-medium flex items-start gap-2">
-                <AlertCircle size={16} className="shrink-0 mt-0.5" />
+              <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-start gap-2">
+                <AlertCircle size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{checkoutError}</span>
               </div>
             )}
@@ -446,70 +462,71 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-primary text-white py-4 rounded-full font-bold text-lg hover:bg-pink-600 transition-all shadow-xl shadow-pink-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-14 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] text-xs font-semibold uppercase tracking-[0.22em] transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2"
               >
-                <ShieldCheck size={20} />
-                {isSubmitting ? "Confirming Pre-order..." : `Confirm Pre-order (50% Deposit: $${payNowTotal.toFixed(2)})`}
+                <ShieldCheck size={17} aria-hidden="true" />
+                {isSubmitting
+                  ? "Confirming Pre-Order..."
+                  : `Confirm Pre-Order (50% Deposit: $${payNowTotal.toFixed(2)})`}
               </button>
-              <p className="text-center text-xs text-gray-500 mt-3 flex items-center justify-center gap-1.5">
+              <p className="text-center text-xs text-[#635147] mt-3 flex items-center justify-center gap-1.5">
                 <Lock size={13} aria-hidden="true" />
-                <span>Server-verified pricing & stock • Remaining ${payLaterTotal.toFixed(2)} due on pickup</span>
+                <span>Server-verified pricing & stock · Remaining ${payLaterTotal.toFixed(2)} due on pickup</span>
               </p>
             </div>
           </form>
         </div>
 
-        {/* RIGHT: ORDER SUMMARY (5 cols) */}
-        <div className="lg:col-span-5 bg-white p-6 md:p-8 rounded-[2.5rem] shadow-sm border border-gray-100 sticky top-24">
-          <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
-            <h2 className="text-xl font-bold font-heading text-gray-900 flex items-center gap-2">
-              <ShoppingBag size={20} className="text-primary" /> Order Summary
+        {/* RIGHT: ORDER SUMMARY */}
+        <div className="lg:col-span-5 bg-[#FFFDF9] p-6 md:p-8 border border-[#DFD3C3] sticky top-28">
+          <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#EDE4D6]">
+            <h2 className="font-heading text-2xl font-medium text-[#231712]">
+              Order Summary
             </h2>
-            <span className="text-xs font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-              {items.length} items
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#635147]">
+              {items.length} {items.length === 1 ? "item" : "items"}
             </span>
           </div>
 
-          <div className="space-y-4 mb-6 max-h-[300px] overflow-y-auto pr-1">
+          <div className="space-y-4 mb-6 max-h-[320px] overflow-y-auto pr-1">
             {items.map((item) => (
-              <div key={item.id} className="flex justify-between items-center border-b border-gray-50 pb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-14 h-14 bg-gray-50 rounded-xl relative overflow-hidden flex-shrink-0 border border-gray-100">
-                    <Image src={item.image} alt={item.name} fill sizes="56px" className="object-contain p-1" />
+              <div key={item.id} className="flex justify-between items-center border-b border-[#EDE4D6] pb-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-16 h-20 bg-[#EDE4D6] relative overflow-hidden shrink-0">
+                    <Image src={item.image} alt={item.name} fill sizes="64px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="font-bold text-gray-800 text-sm leading-tight">{item.name}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="font-heading text-base font-medium text-[#231712] leading-tight">
+                      {item.name}
+                    </p>
+                    <p className="text-xs text-[#635147] mt-1">
                       ${Number(item.price).toFixed(2)} × {item.quantity}
                     </p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="font-bold text-sm text-gray-900">${(Number(item.price) * item.quantity).toFixed(2)}</p>
-                </div>
+                <p className="font-semibold text-sm text-[#231712]">
+                  ${(Number(item.price) * item.quantity).toFixed(2)}
+                </p>
               </div>
             ))}
           </div>
 
-          {/* MATH BREAKDOWN */}
-          <div className="bg-[#FAFAFA] p-5 rounded-2xl space-y-2.5 border border-gray-100 text-sm">
-            <div className="flex justify-between text-gray-600">
-              <span>Pastry Subtotal</span>
-              <span className="font-bold text-gray-800">${subtotal.toFixed(2)}</span>
+          <div className="bg-[#F6F1E8] p-5 space-y-2.5 border border-[#DFD3C3] text-sm">
+            <div className="flex justify-between text-[#635147]">
+              <span>Subtotal</span>
+              <span className="font-semibold text-[#231712]">${subtotal.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between text-pink-600 font-bold bg-pink-50/70 p-2.5 rounded-xl text-xs">
-              <span>Pay 50% Now (Advance Deposit)</span>
+            <div className="flex justify-between text-[#9A4A28] font-semibold text-xs">
+              <span>50% Advance Deposit</span>
               <span>${payNowTotal.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between text-gray-500 text-xs px-1">
-              <span>Pay at Pickup Window</span>
-              <span className="font-medium">${payLaterTotal.toFixed(2)}</span>
+            <div className="flex justify-between text-[#635147] text-xs">
+              <span>Balance at Pickup Window</span>
+              <span>${payLaterTotal.toFixed(2)}</span>
             </div>
-            <div className="border-t border-gray-200/80 pt-3 mt-1">
-              <div className="flex justify-between items-baseline text-2xl font-bold text-gray-900">
-                <span className="text-base font-semibold text-gray-700">Due Today</span>
-                <span className="text-primary font-black">${payNowTotal.toFixed(2)}</span>
-              </div>
+            <div className="border-t border-[#DFD3C3] pt-3 mt-1 flex justify-between items-baseline text-[#231712]">
+              <span className="font-heading text-lg">Due Now</span>
+              <span className="font-semibold text-2xl">${payNowTotal.toFixed(2)}</span>
             </div>
           </div>
         </div>

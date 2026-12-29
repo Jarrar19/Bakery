@@ -47,43 +47,43 @@ function AdminLoginForm() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl border border-gray-100">
+    <div className="min-h-screen bg-[#F6F1E8] flex items-center justify-center p-6">
+      <div className="max-w-md w-full bg-[#FFFDF9] p-8 md:p-10 border border-[#DFD3C3]">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs font-bold text-gray-500 hover:text-black transition mb-6 bg-gray-50 px-3.5 py-2 rounded-full border border-gray-100"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#635147] hover:text-[#231712] transition-colors mb-8"
         >
-          <ArrowLeft size={14} /> Back to Storefront
+          <ArrowLeft size={14} aria-hidden="true" /> Back to Bakehouse
         </Link>
 
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-11 h-11 rounded-2xl bg-pink-50 text-primary flex items-center justify-center">
-            <Lock size={20} />
+        <div className="flex items-center gap-3.5 mb-3">
+          <div className="w-11 h-11 border border-[#DFD3C3] bg-[#F6F1E8] text-[#9A4A28] flex items-center justify-center">
+            <Lock size={18} aria-hidden="true" />
           </div>
           <div>
-            <span className="text-[10px] font-extrabold text-pink-600 uppercase tracking-widest block">
+            <p className="text-[10px] font-semibold text-[#9A4A28] uppercase tracking-[0.26em]">
               SweetSpot Staff Portal
-            </span>
-            <h1 className="text-2xl font-heading font-black text-gray-900">
-              Admin Sign In
+            </p>
+            <h1 className="font-heading text-3xl font-medium text-[#231712]">
+              Staff Sign In
             </h1>
           </div>
         </div>
 
-        <p className="text-xs text-gray-500 mb-6">
-          Sign in to manage kitchen orders, prep lists, and menu availability.
+        <p className="text-sm text-[#635147] mb-7">
+          Sign in to manage kitchen orders, prep lists, and daily menu stock.
         </p>
 
         {error && (
-          <div className="mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-100 text-red-700 text-xs font-medium flex items-start gap-2">
-            <AlertCircle size={16} className="shrink-0 mt-0.5" />
+          <div className="mb-5 p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-start gap-2">
+            <AlertCircle size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+            <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] mb-1.5">
               Username
             </label>
             <input
@@ -93,12 +93,12 @@ function AdminLoginForm() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="admin"
-              className="w-full p-3.5 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:bg-white focus:border-pink-500 focus:outline-none transition text-sm"
+              className="w-full p-3.5 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm text-[#231712] focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+            <label className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#635147] mb-1.5">
               Password
             </label>
             <div className="relative">
@@ -109,15 +109,15 @@ function AdminLoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full p-3.5 pr-11 border border-gray-200 rounded-xl bg-gray-50 text-gray-900 focus:bg-white focus:border-pink-500 focus:outline-none transition text-sm"
+                className="w-full p-3.5 pr-11 border border-[#DFD3C3] bg-[#F6F1E8]/60 text-sm text-[#231712] focus:bg-[#FFFDF9] focus:border-[#9A4A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]/30 transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-700 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#635147] hover:text-[#231712] cursor-pointer"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -125,7 +125,7 @@ function AdminLoginForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-primary text-white py-3.5 rounded-full font-bold text-sm hover:bg-pink-600 transition shadow-lg shadow-pink-200 cursor-pointer disabled:opacity-60 mt-2"
+            className="w-full min-h-12 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer disabled:opacity-60 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
           >
             {isSubmitting ? "Signing in..." : "Sign In to Kitchen Portal"}
           </button>
@@ -139,7 +139,7 @@ export default function AdminLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center p-6 text-sm text-gray-500">
+        <div className="min-h-screen bg-[#F6F1E8] flex items-center justify-center p-6 text-sm text-[#635147]">
           Loading sign in...
         </div>
       }

@@ -1,125 +1,134 @@
 import Link from "next/link";
-import { ArrowLeft, Sparkles, Heart, Clock, Award } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles, Heart, Clock, Award } from "lucide-react";
 import Image from "next/image";
 
 export default function AboutPage() {
   const highlights = [
     {
       icon: Sparkles,
-      title: "100% Organic Flours & Butter",
-      desc: "We source our unbleached heritage grains and farm-fresh dairy from sustainable, local producers.",
+      title: "Stone-Milled Organic Flour & Butter",
+      desc: "Unbleached heritage grains and farm-fresh cultured dairy sourced from regional producers.",
     },
     {
       icon: Clock,
       title: "Baked Fresh at 4:00 AM",
-      desc: "Our bakers start before dawn every single morning so your croissants and donuts are oven-warm.",
+      desc: "Our bakers fire the ovens before dawn every morning so croissants and brioche arrive warm at opening.",
     },
     {
       icon: Heart,
-      title: "Small-Batch Passion",
-      desc: "No mass production lines. Every treat is crafted, shaped, and decorated by hand with meticulous care.",
+      title: "Small-Batch Craft",
+      desc: "No industrial lines. Every pastry is laminated, shaped, and glazed by hand in limited daily trays.",
     },
     {
       icon: Award,
-      title: "Award-Winning Recipes",
-      desc: "Refined over years of French and modern confectionery techniques to achieve the perfect crumb.",
+      title: "Classic Technique",
+      desc: "72-hour cold fermentation and disciplined French viennoiserie methods for crisp layers and tender crumb.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-gray-900 pb-20">
-      {/* Top Banner */}
-      <div className="max-w-5xl mx-auto px-6 pt-10 pb-4">
+    <div className="min-h-screen bg-[#F6F1E8] text-[#231712] pb-24">
+      <div className="max-w-6xl mx-auto px-5 md:px-10 pt-10 pb-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-black transition mb-8 bg-white px-4 py-2 rounded-full border border-gray-100 shadow-sm"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#635147] hover:text-[#231712] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28]"
         >
-          <ArrowLeft size={16} /> Back to Menu
+          <ArrowLeft size={15} aria-hidden="true" /> Back to Menu
         </Link>
       </div>
 
       {/* Hero Header */}
-      <section className="max-w-4xl mx-auto px-6 text-center mb-16">
-        <span className="inline-block bg-pink-100 text-pink-600 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-          Our Sweet Story
-        </span>
-        <h1 className="text-4xl md:text-6xl font-heading font-black text-gray-900 mb-6 tracking-tight">
-          Handcrafted Pastries, Made Daily with <span className="text-primary">Passion.</span>
+      <section className="max-w-4xl mx-auto px-5 md:px-10 text-center mb-16">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#9A4A28] mb-4">
+          Our Story
+        </p>
+        <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-medium text-[#231712] mb-6 tracking-tight leading-[1.08]">
+          Handcrafted pastries, shaped before dawn.
         </h1>
-        <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
-          SweetSpot started as a tiny dream in a neighborhood kitchen. Today, we are dedicated to bringing you the most comforting, vibrant, and delectable treats in town.
+        <p className="text-base md:text-lg text-[#635147] leading-relaxed max-w-2xl mx-auto">
+          SweetSpot Bakehouse began as a quiet neighborhood kitchen with a single deck oven. Today, we still bake in small daily batches focused on honest ingredients, lamination, and balance.
         </p>
       </section>
 
-      {/* Story & Visual Feature */}
-      <section className="max-w-5xl mx-auto px-6 mb-20">
-        <div className="bg-white rounded-[2.5rem] p-8 md:p-14 shadow-sm border border-gray-100 grid md:grid-cols-2 gap-10 items-center">
-          <div className="space-y-6">
-            <h2 className="text-3xl font-heading font-bold text-gray-900 leading-tight">
-              Flour, Butter, Sugar & Pure Joy 🥐
-            </h2>
-            <p className="text-gray-600 leading-relaxed">
-              We believe a truly great pastry is more than just sweetness—it&apos;s about texture, balance, and nostalgia. From our 72-hour slow-fermented croissant dough to our zesty hand-squeezed lemon glaze, every layer is intentional.
+      {/* Story & Editorial Photography */}
+      <section className="max-w-6xl mx-auto px-5 md:px-10 mb-20">
+        <div className="bg-[#FFFDF9] border border-[#DFD3C3] grid md:grid-cols-2 items-stretch">
+          <div className="p-8 md:p-14 flex flex-col justify-center space-y-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9A4A28]">
+              Philosophy
             </p>
-            <p className="text-gray-600 leading-relaxed">
-              Whether you are celebrating a special birthday or simply treating yourself to a morning pick-me-up, we pour heart into every single confection.
+            <h2 className="font-heading text-3xl md:text-4xl font-medium text-[#231712] leading-tight">
+              Flour, cultured butter, time & restraint.
+            </h2>
+            <p className="text-sm md:text-base text-[#635147] leading-relaxed">
+              A memorable pastry is never just about sweetness—it is about aroma, flaky contrast, and temperature. From our 72-hour cold-fermented croissants to our tangy citrus glaze, every detail is deliberate.
+            </p>
+            <p className="text-sm md:text-base text-[#635147] leading-relaxed">
+              Whether you are reserving a box for a celebration or stopping by on a weekday morning, every tray comes straight from our bakehouse floor.
             </p>
           </div>
 
-          <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-[#EDE4D6] border border-[#DFD3C3]">
+          <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[420px] bg-[#EDE4D6] border-t md:border-t-0 md:border-l border-[#DFD3C3] overflow-hidden">
             <Image
               src="/images/croissant.jpg"
               alt="Freshly baked artisan croissants on parchment at SweetSpot Bakehouse"
               fill
-              sizes="(max-width: 768px) 92vw, 44vw"
+              sizes="(max-width: 768px) 92vw, 45vw"
               className="object-cover"
             />
           </div>
         </div>
       </section>
 
-      {/* Values / Highlights */}
-      <section className="max-w-5xl mx-auto px-6 mb-20">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-heading font-bold text-gray-900 mb-3">
-            Why People Love SweetSpot
+      {/* Values Grid */}
+      <section className="max-w-6xl mx-auto px-5 md:px-10 mb-20">
+        <div className="border-b border-[#DFD3C3] pb-6 mb-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9A4A28] mb-2">
+            Craft Standards
+          </p>
+          <h2 className="font-heading text-3xl font-medium text-[#231712]">
+            Why Guests Return Every Morning
           </h2>
-          <p className="text-gray-500">Uncompromising quality in every bite.</p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 border-t border-l border-[#DFD3C3]">
           {highlights.map((item, index) => {
             const Icon = item.icon;
             return (
               <div
                 key={index}
-                className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:border-pink-200 transition-all hover:shadow-md"
+                className="bg-[#FFFDF9] p-8 md:p-10 border-r border-b border-[#DFD3C3]"
               >
-                <div className="w-12 h-12 rounded-2xl bg-pink-50 flex items-center justify-center text-primary mb-5">
-                  <Icon size={24} />
+                <div className="w-11 h-11 border border-[#DFD3C3] bg-[#F6F1E8] flex items-center justify-center text-[#9A4A28] mb-5">
+                  <Icon size={20} aria-hidden="true" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">{item.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
+                <h3 className="font-heading text-xl font-medium text-[#231712] mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#635147] leading-relaxed">{item.desc}</p>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* Call to action */}
-      <section className="max-w-3xl mx-auto px-6 text-center">
-        <div className="bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-[2.5rem] p-10 md:p-14 shadow-xl">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">
-            Ready to Taste the Difference?
+      {/* Espresso CTA */}
+      <section className="max-w-5xl mx-auto px-5 md:px-10">
+        <div className="bg-[#231712] text-[#F6F1E8] p-10 md:p-16 text-center border border-[#3A2A22]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#C89B54] mb-3">
+            Daily Pre-Order
+          </p>
+          <h2 className="font-heading text-3xl md:text-4xl font-medium mb-4">
+            Reserve before the trays clear.
           </h2>
-          <p className="text-pink-100 mb-8 max-w-md mx-auto">
-            Order online in advance with a 50% deposit and have your fresh pastries ready for pickup!
+          <p className="text-sm md:text-base text-[#CFC2B2] mb-8 max-w-md mx-auto leading-relaxed">
+            Pre-order online with a 50% deposit and collect your fresh pastries at your chosen pickup window.
           </p>
           <Link
             href="/"
-            className="inline-block bg-white text-pink-600 font-bold px-8 py-3.5 rounded-full text-lg shadow-lg hover:bg-gray-50 hover:scale-105 transition-all"
+            className="min-h-12 px-8 bg-[#FFFDF9] text-[#231712] hover:bg-[#9A4A28] hover:text-[#FFFDF9] text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B54]"
           >
-            Explore Today&apos;s Menu 🍩
+            Explore Today&apos;s Menu <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </section>
