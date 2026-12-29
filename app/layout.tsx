@@ -8,7 +8,11 @@ import Footer from "./components/Footer";
 import FloatingMobileCart from "./components/FloatingMobileCart";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+});
 
 export const metadata: Metadata = {
   title: "SweetSpot Bakehouse | Small-Batch Artisan Bakery",

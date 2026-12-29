@@ -7,6 +7,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import ProductCard from "./components/ProductCard";
 import BakeryTicker from "./components/BakeryTicker";
 import HowItWorksAndReviews from "./components/HowItWorksAndReviews";
+import BlurText from "./components/BlurText";
+import Magnet from "./components/Magnet";
 import { Search, X, ArrowRight, Heart } from "lucide-react";
 
 type Product = {
@@ -111,7 +113,7 @@ export default function Home() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center animate-hero-ken-burns"
         />
         {/* Warm espresso gradient scrim for sharp legibility */}
         <div
@@ -124,30 +126,51 @@ export default function Home() {
         />
 
         <div className="relative z-10 max-w-7xl w-full mx-auto px-5 md:px-10 pt-20 pb-14 md:pt-28 md:pb-20 flex-1 flex flex-col justify-center">
-          <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#E6C993] mb-6">
+          <motion.p
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#E6C993] mb-6"
+          >
             Small-Batch Artisan Bakehouse · Downtown & Westside
-          </p>
+          </motion.p>
           <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal text-[#FFFDF9] leading-[1.03] tracking-tight max-w-3xl mb-6">
-            Pastries shaped by hand, baked before dawn.
+            <BlurText
+              text="Pastries shaped by hand, baked"
+              accentText="before dawn."
+              accentClassName="italic text-[#E6C993]"
+            />
           </h1>
-          <p className="text-base md:text-lg text-[#EDE4D6]/90 max-w-xl leading-relaxed mb-10">
+          <motion.p
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base md:text-lg text-[#EDE4D6]/90 max-w-xl leading-relaxed mb-10"
+          >
             Stone-milled flour, cultured butter, and slow fermentation. Reserve today’s bake online with a 50% deposit for timed counter pickup.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#menu"
-              className="min-h-12 px-8 bg-[#FFFDF9] text-[#231712] hover:bg-[#9A4A28] hover:text-[#FFFDF9] text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C993] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A100C]"
-            >
-              Explore Today’s Menu <ArrowRight size={15} aria-hidden="true" />
-            </a>
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-4"
+          >
+            <Magnet>
+              <a
+                href="#menu"
+                className="min-h-12 px-8 bg-[#FFFDF9] text-[#231712] hover:bg-[#9A4A28] hover:text-[#FFFDF9] text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C993] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A100C]"
+              >
+                Explore Today’s Menu <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </Magnet>
             <Link
               href="/locations"
               className="min-h-12 px-7 border border-[#FFFDF9]/50 text-[#FFFDF9] hover:border-[#FFFDF9] hover:bg-[#FFFDF9]/10 text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C993]"
             >
               Hours & Pickup
             </Link>
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom Editorial Hero Metadata Strip */}
@@ -172,7 +195,7 @@ export default function Home() {
               Fresh Daily
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-medium text-[#231712] tracking-tight">
-              Today’s Bakehouse Menu
+              Today’s <em className="italic text-[#9A4A28]">Bakehouse</em> Menu
             </h2>
           </div>
 
@@ -218,16 +241,24 @@ export default function Home() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveCategory(cat.value)}
-                className={`py-4 text-[11px] font-semibold uppercase tracking-[0.2em] whitespace-nowrap border-b-2 transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] ${
+                className={`relative py-4 text-[11px] font-semibold uppercase tracking-[0.2em] whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] ${
                   isActive
-                    ? "border-[#9A4A28] text-[#231712]"
-                    : "border-transparent text-[#635147] hover:text-[#231712]"
+                    ? "text-[#231712]"
+                    : "text-[#635147] hover:text-[#231712]"
                 }`}
               >
                 {isFavChip && <Heart size={12} aria-hidden="true" />}
                 <span>{cat.label}</span>
                 {isFavChip && favorites.length > 0 && (
                   <span className="text-[10px] text-[#9A4A28]">({favorites.length})</span>
+                )}
+                {isActive && (
+                  <motion.span
+                    layoutId={shouldReduceMotion ? undefined : "active-menu-tab"}
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#9A4A28]"
+                    aria-hidden="true"
+                  />
                 )}
               </button>
             );

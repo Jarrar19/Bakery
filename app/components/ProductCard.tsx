@@ -6,6 +6,7 @@ import { Plus, Heart, Check, Ban } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useCart } from "../context/CartContext";
 import { useState } from "react";
+import SpotlightCard from "./SpotlightCard";
 
 type Product = {
   id: number;
@@ -88,11 +89,12 @@ export default function ProductCard({
   };
 
   return (
-    <article
-      className={`group flex flex-col bg-[#FFFDF9] border border-[#DFD3C3] hover:border-[#9A4A28]/60 transition-colors duration-300 ${
+    <SpotlightCard
+      className={`group flex flex-col bg-[#FFFDF9] border border-[#DFD3C3] hover:border-[#9A4A28]/60 transition-colors duration-300 h-full ${
         isSoldOut ? "opacity-75" : ""
       }`}
     >
+      <article className="flex flex-col flex-1">
       {/* Full-Bleed Editorial Photo */}
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EDE4D6]">
         <Link href={`/product/${product.id}`} className="block w-full h-full">
@@ -195,6 +197,7 @@ export default function ProductCard({
           )}
         </motion.button>
       </div>
-    </article>
+      </article>
+    </SpotlightCard>
   );
 }

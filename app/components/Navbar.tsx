@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag, Menu, X } from "lucide-react";
 import { useCart } from "@/app/context/CartContext";
+import Magnet from "./Magnet";
 
 export default function Navbar() {
   const { cartCount, setIsCartOpen } = useCart();
@@ -77,19 +78,21 @@ export default function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            suppressHydrationWarning={true}
-            onClick={() => setIsCartOpen(true)}
-            aria-label={`Open bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
-            className="min-h-11 px-4 md:px-5 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] text-xs font-medium uppercase tracking-[0.14em] flex items-center gap-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
-          >
-            <ShoppingBag size={16} aria-hidden="true" />
-            <span className="hidden sm:inline">Bag</span>
-            <span className="inline-flex items-center justify-center min-w-5 h-5 px-1 bg-[#F6F1E8] text-[#231712] text-[11px] font-bold">
-              {cartCount}
-            </span>
-          </button>
+          <Magnet strength={0.14}>
+            <button
+              type="button"
+              suppressHydrationWarning={true}
+              onClick={() => setIsCartOpen(true)}
+              aria-label={`Open bag, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+              className="min-h-11 px-4 md:px-5 bg-[#231712] hover:bg-[#9A4A28] text-[#F6F1E8] text-xs font-medium uppercase tracking-[0.14em] flex items-center gap-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
+            >
+              <ShoppingBag size={16} aria-hidden="true" />
+              <span className="hidden sm:inline">Bag</span>
+              <span className="inline-flex items-center justify-center min-w-5 h-5 px-1 bg-[#F6F1E8] text-[#231712] text-[11px] font-bold">
+                {cartCount}
+              </span>
+            </button>
+          </Magnet>
 
           <button
             type="button"
