@@ -337,7 +337,7 @@ export default function SignatureRibbonHero({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
       style={{ backgroundColor: prevSlide ? prevSlide.bg : activeSlide.bg }}
-      className="relative isolate h-[calc(100svh-5rem)] min-h-[600px] max-h-[880px] w-full overflow-hidden select-none touch-pan-y"
+      className="relative isolate min-h-[calc(100svh-5rem)] md:h-[calc(100svh-5rem)] md:min-h-[620px] md:max-h-[880px] w-full overflow-hidden select-none touch-pan-y flex flex-col"
     >
       {/* Circular color-wipe background layer */}
       <AnimatePresence mode="sync" initial={false}>
@@ -429,7 +429,7 @@ export default function SignatureRibbonHero({
           aria-hidden="true"
           viewBox="0 0 1440 820"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 z-[3] w-full h-full"
+          className="pointer-events-none absolute inset-0 z-[3] w-full h-full opacity-70 md:opacity-100"
         >
           <motion.path
             d={
@@ -453,114 +453,14 @@ export default function SignatureRibbonHero({
         </svg>
       )}
 
-      {/* Centered Editorial Pastry Frame */}
-      <div className="pointer-events-none absolute inset-0 z-[4] flex items-center justify-center pt-6 pb-40 sm:pb-32 md:py-16">
-        <div className="relative flex flex-col items-center">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={`card-${activeSlide.id}`}
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : {
-                      opacity: 0,
-                      x: direction * 96,
-                      scale: 0.93,
-                      filter: "blur(10px)",
-                      rotate: direction * 2.5,
-                    }
-              }
-              animate={{
-                opacity: 1,
-                x: 0,
-                scale: 1,
-                filter: "blur(0px)",
-                rotate: shouldReduceMotion ? 0 : [-0.7, 0.7, -0.7],
-              }}
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : {
-                      opacity: 0,
-                      x: -direction * 88,
-                      scale: 0.94,
-                      filter: "blur(8px)",
-                      rotate: -direction * 2.5,
-                      transition: { duration: 0.42, ease: [0.4, 0, 1, 1] },
-                    }
-              }
-              transition={{
-                opacity: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-                x: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-                filter: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-                rotate: shouldReduceMotion
-                  ? { duration: 0 }
-                  : { duration: 6.5, repeat: Infinity, ease: "easeInOut" },
-              }}
-              className="pointer-events-auto relative"
-            >
-              {/* Concentric museum frame: outer 28px - 8px padding = inner 20px */}
-              <Link
-                href={currentMeta.href}
-                aria-label={`View ${activeSlide.matchName}, ${currentMeta.price}`}
-                className="group block rounded-[28px] p-2 transition-transform duration-500 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
-                style={{
-                  backgroundColor: activeSlide.dark
-                    ? "rgba(255, 243, 230, 0.14)"
-                    : "rgba(255, 253, 249, 0.65)",
-                  border: activeSlide.dark
-                    ? "1px solid rgba(255, 243, 230, 0.28)"
-                    : "1px solid rgba(74, 47, 58, 0.14)",
-                  boxShadow: activeSlide.dark
-                    ? "0 30px 70px -20px rgba(15, 8, 10, 0.58)"
-                    : "0 28px 65px -20px rgba(74, 47, 58, 0.28)",
-                  backdropFilter: "blur(8px)",
-                }}
-              >
-                <div className="relative w-[min(74vw,300px)] sm:w-[320px] md:w-[360px] lg:w-[400px] aspect-[4/5] rounded-[20px] overflow-hidden bg-[#EDE4D6]">
-                  <Image
-                    src={activeSlide.image}
-                    alt={activeSlide.alt}
-                    fill
-                    priority={activeIndex === 0}
-                    sizes="(max-width: 640px) 76vw, (max-width: 1024px) 340px, 400px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  {/* Subtle bottom tag inside photo frame */}
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1E1310]/65 to-transparent" />
-                  <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[#FFF3E6]">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.18em]">
-                      {activeSlide.matchName}
-                    </span>
-                    <span className="font-heading italic text-base">
-                      {currentMeta.price}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Soft grounded floor shadow */}
-          <div
-            aria-hidden="true"
-            className="mt-5 h-5 w-[68%] rounded-full blur-xl opacity-45"
-            style={{
-              backgroundColor: activeSlide.dark ? "#16090B" : "#4A2F3A",
-            }}
-          />
-        </div>
-      </div>
-
-      {/* Front SVG silk ribbon curl across the lower rim */}
+      {/* Front SVG silk ribbon curl across the lower rim (desktop layered stage) */}
       {!shouldReduceMotion && (
         <svg
           key={`rib-front-${transitionKey}`}
           aria-hidden="true"
           viewBox="0 0 1440 820"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 z-[5] w-full h-full"
+          className="hidden md:block pointer-events-none absolute inset-0 z-[5] w-full h-full"
         >
           <motion.path
             d={
@@ -595,14 +495,14 @@ export default function SignatureRibbonHero({
         className="pointer-events-none absolute inset-0 z-[6] w-full h-full"
       />
 
-      {/* Editorial UI Overlay */}
+      {/* Editorial UI Overlay: stacked on mobile (zero overlap), layered on desktop */}
       <div
-        className="relative z-[7] h-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 py-6 md:py-10 flex flex-col justify-between transition-colors duration-500"
+        className="relative z-[7] flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pt-5 pb-5 md:py-10 flex flex-col justify-between gap-4 md:gap-0 transition-colors duration-500"
         style={{ color: activeSlide.ink }}
       >
         {/* Top-Right Composition Note (Desktop) */}
-        <div className="flex justify-end items-start">
-          <div className="hidden md:block text-right max-w-[230px]">
+        <div className="hidden md:flex justify-end items-start">
+          <div className="text-right max-w-[230px]">
             <p
               className="text-[11px] font-medium uppercase tracking-[0.22em]"
               style={{ color: activeSlide.mutedInk }}
@@ -624,9 +524,109 @@ export default function SignatureRibbonHero({
           </div>
         </div>
 
+        {/* Centered Editorial Pastry Frame (normal flow on mobile, centered floating on desktop) */}
+        <div className="relative md:pointer-events-none md:absolute md:inset-0 md:z-[-1] flex items-center justify-center md:py-16">
+          <div className="relative flex flex-col items-center">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`card-${activeSlide.id}`}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : {
+                        opacity: 0,
+                        x: direction * 72,
+                        scale: 0.93,
+                        filter: "blur(8px)",
+                        rotate: direction * 2.5,
+                      }
+                }
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                  scale: 1,
+                  filter: "blur(0px)",
+                  rotate: shouldReduceMotion ? 0 : [-0.7, 0.7, -0.7],
+                }}
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : {
+                        opacity: 0,
+                        x: -direction * 72,
+                        scale: 0.94,
+                        filter: "blur(6px)",
+                        rotate: -direction * 2.5,
+                        transition: { duration: 0.38, ease: [0.4, 0, 1, 1] },
+                      }
+                }
+                transition={{
+                  opacity: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                  x: { duration: 0.78, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.78, ease: [0.22, 1, 0.36, 1] },
+                  filter: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                  rotate: shouldReduceMotion
+                    ? { duration: 0 }
+                    : { duration: 6.5, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="pointer-events-auto relative"
+              >
+                {/* Concentric museum frame: outer 28px - 8px padding = inner 20px */}
+                <Link
+                  href={currentMeta.href}
+                  aria-label={`View ${activeSlide.matchName}, ${currentMeta.price}`}
+                  className="group block rounded-[28px] p-2 transition-transform duration-500 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
+                  style={{
+                    backgroundColor: activeSlide.dark
+                      ? "rgba(255, 243, 230, 0.14)"
+                      : "rgba(255, 253, 249, 0.72)",
+                    border: activeSlide.dark
+                      ? "1px solid rgba(255, 243, 230, 0.28)"
+                      : "1px solid rgba(74, 47, 58, 0.14)",
+                    boxShadow: activeSlide.dark
+                      ? "0 26px 60px -18px rgba(15, 8, 10, 0.55)"
+                      : "0 24px 55px -18px rgba(74, 47, 58, 0.26)",
+                    backdropFilter: "blur(8px)",
+                  }}
+                >
+                  <div className="relative w-[min(68vw,255px)] sm:w-[290px] md:w-[360px] lg:w-[400px] aspect-[4/3] sm:aspect-square md:aspect-[4/5] rounded-[20px] overflow-hidden bg-[#EDE4D6]">
+                    <Image
+                      src={activeSlide.image}
+                      alt={activeSlide.alt}
+                      fill
+                      priority={activeIndex === 0}
+                      sizes="(max-width: 640px) 70vw, (max-width: 1024px) 340px, 400px"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    {/* Subtle bottom tag inside photo frame */}
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1E1310]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2 text-[#FFF3E6]">
+                      <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] truncate">
+                        {activeSlide.matchName}
+                      </span>
+                      <span className="font-heading italic text-sm sm:text-base shrink-0">
+                        {currentMeta.price}
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Soft grounded floor shadow */}
+            <div
+              aria-hidden="true"
+              className="mt-3 md:mt-5 h-3.5 md:h-5 w-[68%] rounded-full blur-xl opacity-40"
+              style={{
+                backgroundColor: activeSlide.dark ? "#16090B" : "#4A2F3A",
+              }}
+            />
+          </div>
+        </div>
+
         {/* Bottom Copy + Footer Controls */}
-        <div className="mt-auto space-y-6 md:space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="md:mt-auto space-y-4 md:space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5 md:gap-4">
             {/* Left 3-line Masked Editorial Headline */}
             <div className="max-w-lg">
               <AnimatePresence mode="wait" initial={false}>
@@ -637,7 +637,7 @@ export default function SignatureRibbonHero({
                   exit={{ opacity: 0, transition: { duration: 0.2 } }}
                 >
                   <p
-                    className="text-[11px] font-medium uppercase tracking-[0.22em] mb-3 md:mb-4"
+                    className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] mb-2 md:mb-4"
                     style={{ color: activeSlide.mutedInk }}
                   >
                     {slideNumber} &mdash; {activeSlide.label}
@@ -645,12 +645,14 @@ export default function SignatureRibbonHero({
 
                   <h1
                     aria-live="polite"
-                    className="font-heading font-normal text-[clamp(2.5rem,5.2vw,4.35rem)] leading-[1.03] tracking-[-0.015em]"
+                    className="font-heading font-normal text-[clamp(2.15rem,9vw,2.75rem)] md:text-[clamp(3.1rem,5.2vw,4.35rem)] leading-[1.02] tracking-[-0.015em]"
                   >
                     {activeSlide.head.map((ln, idx) => (
                       <span
                         key={ln}
-                        className="block overflow-hidden pb-1 -mb-1"
+                        className={`overflow-hidden pb-1 -mb-1 ${
+                          idx < 2 ? "inline-block mr-[0.28em] md:block md:mr-0" : "block"
+                        }`}
                       >
                         <motion.span
                           initial={
@@ -664,7 +666,7 @@ export default function SignatureRibbonHero({
                           }}
                           className={`block ${
                             idx === 2
-                              ? "italic text-[1.18em] leading-[0.95] pb-2"
+                              ? "italic text-[1.18em] leading-[0.96] pb-1.5"
                               : ""
                           }`}
                         >
@@ -682,7 +684,7 @@ export default function SignatureRibbonHero({
                       delay: 0.22,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="text-sm sm:text-base md:text-lg mt-3 md:mt-4 leading-snug"
+                    className="text-sm sm:text-base md:text-lg mt-2 md:mt-4 leading-snug"
                     style={{ color: activeSlide.mutedInk }}
                   >
                     {activeSlide.line}
@@ -696,11 +698,11 @@ export default function SignatureRibbonHero({
                       delay: 0.28,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="flex flex-wrap items-center gap-6 mt-5"
+                    className="flex flex-wrap items-center justify-between gap-3 mt-3 md:mt-5"
                   >
                     <Link
                       href={currentMeta.href}
-                      className="inline-flex items-center gap-2.5 min-h-11 py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+                      className="inline-flex items-center gap-2.5 min-h-11 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
                     >
                       <span>Order This Bake</span>
                       <ArrowRight
@@ -709,18 +711,18 @@ export default function SignatureRibbonHero({
                         className="transition-transform duration-300 group-hover:translate-x-1"
                       />
                     </Link>
+
+                    {/* Mobile composition note */}
+                    <p
+                      className="md:hidden font-heading italic text-xs text-right"
+                      style={{ color: activeSlide.mutedInk }}
+                    >
+                      {activeSlide.made}
+                    </p>
                   </motion.div>
                 </motion.div>
               </AnimatePresence>
             </div>
-
-            {/* Mobile composition note */}
-            <p
-              className="md:hidden font-heading italic text-sm"
-              style={{ color: activeSlide.mutedInk }}
-            >
-              {activeSlide.made}
-            </p>
           </div>
 
           {/* Bottom Bar: 01 / 06, Arrows, Pause, Scroll to Gather */}
