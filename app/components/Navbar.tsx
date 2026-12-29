@@ -44,7 +44,7 @@ export default function Navbar() {
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-9 text-[12px] font-medium uppercase tracking-[0.16em] text-[#635147]">
           <Link
-            href="/"
+            href="/#menu"
             className="hover:text-[#231712] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4A28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E8]"
           >
             Menu
@@ -114,7 +114,7 @@ export default function Navbar() {
           className="md:hidden border-t border-[#DFD3C3] bg-[#FFFDF9] px-5 py-4 space-y-1"
         >
           {[
-            { href: "/", label: "Menu" },
+            { href: "/#menu", label: "Menu" },
             { href: "/about", label: "Our Story" },
             { href: "/locations", label: "Locations" },
             { href: "/orders", label: "Track Orders" },

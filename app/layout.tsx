@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "./context/CartContext";
 import Navbar from "./components/Navbar";
@@ -7,11 +7,16 @@ import CartSidebar from "./components/CartSidebar";
 import Footer from "./components/Footer";
 import FloatingMobileCart from "./components/FloatingMobileCart";
 
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const fraunces = Fraunces({
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument-sans",
+});
+const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-newsreader",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +49,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${dmSans.variable} ${fraunces.variable} antialiased font-body bg-[#F6F1E8] text-[#231712] min-h-screen flex flex-col`}
+        className={`${instrumentSans.variable} ${newsreader.variable} antialiased font-body bg-[#F6F1E8] text-[#231712] min-h-screen flex flex-col overflow-x-clip`}
       >
         <CartProvider>
           <Navbar />

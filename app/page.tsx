@@ -1,15 +1,13 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import ProductCard from "./components/ProductCard";
 import BakeryTicker from "./components/BakeryTicker";
 import HowItWorksAndReviews from "./components/HowItWorksAndReviews";
-import BlurText from "./components/BlurText";
-import Magnet from "./components/Magnet";
-import { Search, X, ArrowRight, Heart } from "lucide-react";
+import SignatureRibbonHero from "./components/SignatureRibbonHero";
+import SignaturesGather from "./components/SignaturesGather";
+import { Search, X, Heart } from "lucide-react";
 
 type Product = {
   id: number;
@@ -105,83 +103,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#F6F1E8] text-[#231712]">
-      {/* Full-Bleed Editorial Hero */}
-      <header className="relative min-h-[56vh] md:min-h-[64vh] flex flex-col justify-between overflow-hidden bg-[#231712]">
-        <Image
-          src="/images/hero.jpg"
-          alt="Fresh croissant and latte art on a sunlit wooden table at SweetSpot Bakehouse"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center animate-hero-ken-burns"
-        />
-        {/* Warm espresso gradient scrim for sharp legibility */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1A100C]/90 via-[#1A100C]/65 to-[#1A100C]/25"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1A100C]/70 via-transparent to-transparent"
-        />
+      {/* Option 2: Interactive 6-Pastry Ribbon Slider Hero */}
+      <SignatureRibbonHero products={products} />
 
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-5 md:px-10 pt-20 pb-14 md:pt-28 md:pb-20 flex-1 flex flex-col justify-center">
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#E6C993] mb-6"
-          >
-            Small-Batch Artisan Bakehouse · Downtown & Westside
-          </motion.p>
-          <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal text-[#FFFDF9] leading-[1.03] tracking-tight max-w-3xl mb-6">
-            <BlurText
-              text="Pastries shaped by hand, baked"
-              accentText="before dawn."
-              accentClassName="italic text-[#E6C993]"
-            />
-          </h1>
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="text-base md:text-lg text-[#EDE4D6]/90 max-w-xl leading-relaxed mb-10"
-          >
-            Stone-milled flour, cultured butter, and slow fermentation. Reserve today’s bake online with a 50% deposit for timed counter pickup.
-          </motion.p>
-
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap items-center gap-4"
-          >
-            <Magnet>
-              <a
-                href="#menu"
-                className="min-h-12 px-8 bg-[#FFFDF9] text-[#231712] hover:bg-[#9A4A28] hover:text-[#FFFDF9] text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C993] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A100C]"
-              >
-                Explore Today’s Menu <ArrowRight size={15} aria-hidden="true" />
-              </a>
-            </Magnet>
-            <Link
-              href="/locations"
-              className="min-h-12 px-7 border border-[#FFFDF9]/50 text-[#FFFDF9] hover:border-[#FFFDF9] hover:bg-[#FFFDF9]/10 text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6C993]"
-            >
-              Hours & Pickup
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Bottom Editorial Hero Metadata Strip */}
-        <div className="relative z-10 border-t border-[#FFFDF9]/15 bg-[#1A100C]/50 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto px-5 md:px-10 py-4 flex flex-wrap justify-between items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-[#EDE4D6]">
-            <span>Open Daily · 7:00 AM – 7:00 PM</span>
-            <span className="hidden sm:inline">Pickup Window · 8:00 AM – 6:30 PM</span>
-            <span>Express QR Counter Pickup</span>
-          </div>
-        </div>
-      </header>
+      {/* Scroll-Pinned "Six Signatures Gather" Showcase */}
+      <SignaturesGather products={products} />
 
       {/* Subtle Espresso Standard Ticker */}
       <BakeryTicker />

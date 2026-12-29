@@ -21,8 +21,8 @@ const config: Config = {
         muted: "#635147",         // Roasted Cocoa
       },
       fontFamily: {
-        heading: ["var(--font-fraunces)", "Georgia", "serif"],
-        body: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
+        heading: ["var(--font-newsreader)", "Georgia", "serif"],
+        body: ["var(--font-instrument-sans)", "system-ui", "sans-serif"],
       },
     },
   },
