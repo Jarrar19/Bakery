@@ -106,7 +106,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#F6F1E8] text-[#231712]">
       {/* Full-Bleed Editorial Hero */}
-      <header className="relative min-h-[76vh] md:min-h-[82vh] flex flex-col justify-between overflow-hidden bg-[#231712]">
+      <header className="relative min-h-[56vh] md:min-h-[64vh] flex flex-col justify-between overflow-hidden bg-[#231712]">
         <Image
           src="/images/hero.jpg"
           alt="Fresh croissant and latte art on a sunlit wooden table at SweetSpot Bakehouse"
@@ -291,14 +291,14 @@ export default function Home() {
         {isLoading && (
           <div role="status" aria-busy="true" aria-label="Loading today's menu">
             <span className="sr-only">Loading today&apos;s menu...</span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
                   aria-hidden="true"
                   className="bg-[#FFFDF9] border border-[#DFD3C3] animate-pulse"
                 >
-                  <div className="aspect-[4/5] bg-[#EDE4D6]" />
+                  <div className="aspect-[4/3] bg-[#EDE4D6]" />
                   <div className="p-5 space-y-3">
                     <div className="h-5 w-2/3 bg-[#EDE4D6]" />
                     <div className="h-3 w-1/4 bg-[#EDE4D6]" />
@@ -335,10 +335,10 @@ export default function Home() {
           </div>
         )}
 
-        {/* Editorial 3-Column Menu Grid */}
+        {/* Editorial Menu Grid */}
         <motion.div
           layout={!shouldReduceMotion}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
         >
           {filteredProducts.map((product, idx) => (
             <motion.div

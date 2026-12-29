@@ -68,7 +68,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[420px] bg-[#EDE4D6] border-t md:border-t-0 md:border-l border-[#DFD3C3] overflow-hidden">
+          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[320px] md:max-h-[400px] bg-[#EDE4D6] border-t md:border-t-0 md:border-l border-[#DFD3C3] overflow-hidden">
             <Image
               src="/images/croissant.jpg"
               alt="Freshly baked artisan croissants on parchment at SweetSpot Bakehouse"

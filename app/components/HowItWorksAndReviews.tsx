@@ -109,7 +109,7 @@ export default function HowItWorksAndReviews() {
 
       {/* 50/50 Editorial Craft Story Split */}
       <div className="border-t border-[#DFD3C3] bg-[#FFFDF9] grid md:grid-cols-2 items-stretch">
-        <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[480px] overflow-hidden bg-[#EDE4D6]">
+        <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[340px] md:max-h-[420px] overflow-hidden bg-[#EDE4D6]">
           <Image
             src="/images/croissant.jpg"
             alt="Golden laminated croissants resting on parchment inside SweetSpot Bakehouse"

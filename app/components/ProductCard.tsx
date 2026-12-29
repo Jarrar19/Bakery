@@ -96,13 +96,13 @@ export default function ProductCard({
     >
       <article className="flex flex-col flex-1">
       {/* Full-Bleed Editorial Photo */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EDE4D6]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDE4D6]">
         <Link href={`/product/${product.id}`} className="block w-full h-full">
           <Image
             src={product.image}
             alt={product.name}
             fill
-            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1280px) 31vw, 24vw"
             className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
               isSoldOut ? "grayscale" : ""
             }`}

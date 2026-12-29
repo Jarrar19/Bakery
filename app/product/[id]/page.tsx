@@ -49,7 +49,7 @@ export default async function ProductPage({
 
         <div className="grid md:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Full-Bleed Editorial Photo */}
-          <div className="md:col-span-6 relative aspect-[4/5] w-full overflow-hidden bg-[#EDE4D6] border border-[#DFD3C3]">
+          <div className="md:col-span-5 relative aspect-[4/3] md:aspect-square max-w-md md:max-w-full mx-auto w-full overflow-hidden bg-[#EDE4D6] border border-[#DFD3C3]">
             {!product.inStock && (
               <div className="absolute top-4 left-4 z-10">
                 <span className="bg-[#FFFDF9] text-[#231712] text-[10px] font-semibold uppercase tracking-[0.22em] px-3.5 py-1.5 border border-[#DFD3C3]">
@@ -68,7 +68,7 @@ export default async function ProductPage({
           </div>
 
           {/* Details */}
-          <div className="md:col-span-6 space-y-8 md:pt-4">
+          <div className="md:col-span-7 space-y-8 md:pt-4">
             <div className="border-b border-[#DFD3C3] pb-6">
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9A4A28]">
